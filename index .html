@@ -848,6 +848,74 @@
     }
 
     .docs-stack { display: flex; flex-direction: column; gap: 76px; }
+
+    /* Illustration gallery extracted from mhb1.pdf */
+    .illustration-section {
+      margin-top: 30px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      background: linear-gradient(145deg, #fffaf7, #fff);
+    }
+    .illustration-heading {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .illustration-toggle {
+      display: inline-flex; align-items: center; gap: 12px;
+      margin-top: 4px; padding: 12px 18px;
+      border: 1px solid var(--border); border-radius: 999px;
+      background: var(--ink); color: #fff; font: inherit;
+      font-size: .88rem; font-weight: 650; cursor: pointer;
+      box-shadow: var(--shadow-xs); transition: transform .2s ease, opacity .2s ease;
+    }
+    .illustration-toggle:hover { transform: translateY(-2px); opacity: .92; }
+    .illustration-toggle:focus-visible { outline: 3px solid var(--accent, #c77b55); outline-offset: 3px; }
+    .illustration-toggle-chevron { font-size: 1.15rem; transition: transform .2s ease; }
+    .illustration-toggle[aria-expanded="true"] .illustration-toggle-chevron { transform: rotate(180deg); }
+    .illustration-panel { margin-top: 20px; }
+    .illustration-panel[hidden] { display: none !important; }
+    .illustration-intro {
+      color: var(--ink-3);
+      font-size: 0.86rem;
+      margin-bottom: 18px;
+    }
+    .gallery-grid {
+      column-count: 3;
+      column-gap: 22px;
+    }
+    .gallery-item {
+      display: block;
+      break-inside: avoid;
+      margin: 0 0 22px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+    .gallery-item:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
+    }
+    .gallery-item img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: transform 0.6s var(--ease);
+    }
+    .gallery-item:hover img { transform: scale(1.025); }
+    .gallery-item figcaption {
+      padding: 10px 18px 12px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
     .doc-card {
       background: rgba(255, 255, 255, 0.96);
       border: 1px solid var(--border);
@@ -1659,12 +1727,12 @@
           </div>
 
           <div class="journey-ribbon reveal d2" aria-label="Lộ trình 6 bài">
-            <a class="journey-step w1" href="#week-1"><span class="step-code">Bài 02</span><span class="step-title">Quản lý Tệp &amp; Thư mục</span><span class="step-hint">Xem báo cáo →</span></a>
-            <a class="journey-step w2" href="#week-2"><span class="step-code">Bài 03</span><span class="step-title">Tìm kiếm &amp; Đánh giá</span><span class="step-hint">Xem báo cáo →</span></a>
-            <a class="journey-step w3" href="#week-3"><span class="step-code">Bài 04</span><span class="step-title">Viết Prompt Hiệu quả</span><span class="step-hint">Xem báo cáo →</span></a>
-            <a class="journey-step w4" href="#week-4"><span class="step-code">Bài 05</span><span class="step-title">Hợp tác Trực tuyến</span><span class="step-hint">Xem báo cáo →</span></a>
-            <a class="journey-step w5" href="#week-5"><span class="step-code">Bài 06</span><span class="step-title">Sáng tạo Nội dung AI</span><span class="step-hint">Xem báo cáo →</span></a>
-            <a class="journey-step w6" href="#week-6"><span class="step-code">Bài 07</span><span class="step-title">AI có Trách nhiệm</span><span class="step-hint">Xem báo cáo →</span></a>
+            <a class="journey-step w1" href="#week-1"><span class="step-code">Bài 01</span><span class="step-title">Quản lý Tệp &amp; Thư mục</span><span class="step-hint">Xem báo cáo →</span></a>
+            <a class="journey-step w2" href="#week-2"><span class="step-code">Bài 02</span><span class="step-title">Tìm kiếm &amp; Đánh giá</span><span class="step-hint">Xem báo cáo →</span></a>
+            <a class="journey-step w3" href="#week-3"><span class="step-code">Bài 03</span><span class="step-title">Viết Prompt Hiệu quả</span><span class="step-hint">Xem báo cáo →</span></a>
+            <a class="journey-step w4" href="#week-4"><span class="step-code">Bài 04</span><span class="step-title">Hợp tác Trực tuyến</span><span class="step-hint">Xem báo cáo →</span></a>
+            <a class="journey-step w5" href="#week-5"><span class="step-code">Bài 05</span><span class="step-title">Sáng tạo Nội dung AI</span><span class="step-hint">Xem báo cáo →</span></a>
+            <a class="journey-step w6" href="#week-6"><span class="step-code">Bài 06</span><span class="step-title">AI có Trách nhiệm</span><span class="step-hint">Xem báo cáo →</span></a>
           </div>
         </div>
       </div>
@@ -1688,15 +1756,15 @@
 
         <div class="showcase-layout">
           <div class="docs-stack">
-            <!-- BÀI 02 (b2.pdf) -->
+            <!-- BÀI 01 (b1.pdf) -->
             <article class="doc-card w1 reveal" id="week-1" aria-labelledby="wk1-title">
               <div class="doc-banner">
                 <svg class="banner-bloom" viewBox="0 0 100 100" fill="#fff" aria-hidden="true"><g transform="translate(50,50)"><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(0)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(72)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(144)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(216)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(288)"/><circle r="7" opacity="0.65"/></g></svg>
                 <div class="doc-banner-left">
-                  <span class="doc-kicker">Bài 02 · Nền tảng dữ liệu</span>
+                  <span class="doc-kicker">Bài 01 · Nền tảng dữ liệu</span>
                   <h3 class="doc-title" id="wk1-title">Quản lý Tệp &amp; Thư mục</h3>
                 </div>
-                <a class="doc-open-btn" href="b2.pdf" target="_blank" rel="noopener">Mở toàn trang ↗</a>
+                <a class="doc-open-btn" href="b1.pdf" target="_blank" rel="noopener">Mở toàn trang ↗</a>
               </div>
               <div class="doc-body">
                 <p class="doc-desc">Thực hành xây dựng cấu trúc thư mục khoa học: tổ chức, đặt tên, sao chép, di chuyển và phân loại tệp theo quy tắc nhất quán. Báo cáo kèm ảnh minh họa và giải thích tư duy thiết kế không gian dữ liệu cá nhân.</p>
@@ -1706,20 +1774,137 @@
                   </div>
                 </div>
                 <div class="pdf-stage">
-                  <iframe src="b2.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH" loading="lazy" title="Bài 02"></iframe>
+                  <iframe src="b1.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH" loading="lazy" title="Bài 01"></iframe>
                 </div>
               </div>
             </article>
+              <section class="illustration-section" aria-labelledby="mhb1-gallery-title">
+                <h4 class="illustration-heading" id="mhb1-gallery-title">Ảnh minh họa · Bài 01</h4>
+                <p class="illustration-intro">Bộ sưu tập hình ảnh trích từ file mhb1.</p>
+                <button class="illustration-toggle" id="mhb1-illustration-toggle" type="button" aria-expanded="false" aria-controls="mhb1-gallery-panel">
+                  <span class="illustration-toggle-icon" aria-hidden="true">▧</span>
+                  <span class="illustration-toggle-label">Xem ảnh minh họa</span>
+                  <span class="illustration-toggle-chevron" aria-hidden="true">⌄</span>
+                </button>
+                <div class="illustration-panel" id="mhb1-gallery-panel" hidden>
+                  <p class="illustration-intro">Nhấn vào từng ảnh để mở ảnh kích thước lớn.</p>
+                  <div class="gallery-grid">
+                  <figure class="gallery-item">
+                    <a href="mhb1-images/minh-hoa-01.jpg" target="_blank" rel="noopener" aria-label="Mở ảnh minh họa 1">
+                      <img src="mhb1-images/minh-hoa-01.jpg" loading="lazy" alt="Ảnh minh họa bài 01, trang 1" />
+                    </a>
+                    <figcaption>Minh họa 01</figcaption>
+                  </figure>
+                  <figure class="gallery-item">
+                    <a href="mhb1-images/minh-hoa-02.jpg" target="_blank" rel="noopener" aria-label="Mở ảnh minh họa 2">
+                      <img src="mhb1-images/minh-hoa-02.jpg" loading="lazy" alt="Ảnh minh họa bài 01, trang 2" />
+                    </a>
+                    <figcaption>Minh họa 02</figcaption>
+                  </figure>
+                  <figure class="gallery-item">
+                    <a href="mhb1-images/minh-hoa-03.jpg" target="_blank" rel="noopener" aria-label="Mở ảnh minh họa 3">
+                      <img src="mhb1-images/minh-hoa-03.jpg" loading="lazy" alt="Ảnh minh họa bài 01, trang 3" />
+                    </a>
+                    <figcaption>Minh họa 03</figcaption>
+                  </figure>
+                  <figure class="gallery-item">
+                    <a href="mhb1-images/minh-hoa-04.jpg" target="_blank" rel="noopener" aria-label="Mở ảnh minh họa 4">
+                      <img src="mhb1-images/minh-hoa-04.jpg" loading="lazy" alt="Ảnh minh họa bài 01, trang 4" />
+                    </a>
+                    <figcaption>Minh họa 04</figcaption>
+                  </figure>
+                  <figure class="gallery-item">
+                    <a href="mhb1-images/minh-hoa-05.jpg" target="_blank" rel="noopener" aria-label="Mở ảnh minh họa 5">
+                      <img src="mhb1-images/minh-hoa-05.jpg" loading="lazy" alt="Ảnh minh họa bài 01, trang 5" />
+                    </a>
+                    <figcaption>Minh họa 05</figcaption>
+                  </figure>
+                  <figure class="gallery-item">
+                    <a href="mhb1-images/minh-hoa-06.jpg" target="_blank" rel="noopener" aria-label="Mở ảnh minh họa 6">
+                      <img src="mhb1-images/minh-hoa-06.jpg" loading="lazy" alt="Ảnh minh họa bài 01, trang 6" />
+                    </a>
+                    <figcaption>Minh họa 06</figcaption>
+                  </figure>
+                  <figure class="gallery-item">
+                    <a href="mhb1-images/minh-hoa-07.jpg" target="_blank" rel="noopener" aria-label="Mở ảnh minh họa 7">
+                      <img src="mhb1-images/minh-hoa-07.jpg" loading="lazy" alt="Ảnh minh họa bài 01, trang 7" />
+                    </a>
+                    <figcaption>Minh họa 07</figcaption>
+                  </figure>
+                  <figure class="gallery-item">
+                    <a href="mhb1-images/minh-hoa-08.jpg" target="_blank" rel="noopener" aria-label="Mở ảnh minh họa 8">
+                      <img src="mhb1-images/minh-hoa-08.jpg" loading="lazy" alt="Ảnh minh họa bài 01, trang 8" />
+                    </a>
+                    <figcaption>Minh họa 08</figcaption>
+                  </figure>
+                  <figure class="gallery-item">
+                    <a href="mhb1-images/minh-hoa-09.jpg" target="_blank" rel="noopener" aria-label="Mở ảnh minh họa 9">
+                      <img src="mhb1-images/minh-hoa-09.jpg" loading="lazy" alt="Ảnh minh họa bài 01, trang 9" />
+                    </a>
+                    <figcaption>Minh họa 09</figcaption>
+                  </figure>
+                  <figure class="gallery-item">
+                    <a href="mhb1-images/minh-hoa-10.jpg" target="_blank" rel="noopener" aria-label="Mở ảnh minh họa 10">
+                      <img src="mhb1-images/minh-hoa-10.jpg" loading="lazy" alt="Ảnh minh họa bài 01, trang 10" />
+                    </a>
+                    <figcaption>Minh họa 10</figcaption>
+                  </figure>
+                  <figure class="gallery-item">
+                    <a href="mhb1-images/minh-hoa-11.jpg" target="_blank" rel="noopener" aria-label="Mở ảnh minh họa 11">
+                      <img src="mhb1-images/minh-hoa-11.jpg" loading="lazy" alt="Ảnh minh họa bài 01, trang 11" />
+                    </a>
+                    <figcaption>Minh họa 11</figcaption>
+                  </figure>
+                  <figure class="gallery-item">
+                    <a href="mhb1-images/minh-hoa-12.jpg" target="_blank" rel="noopener" aria-label="Mở ảnh minh họa 12">
+                      <img src="mhb1-images/minh-hoa-12.jpg" loading="lazy" alt="Ảnh minh họa bài 01, trang 12" />
+                    </a>
+                    <figcaption>Minh họa 12</figcaption>
+                  </figure>
+                  <figure class="gallery-item">
+                    <a href="mhb1-images/minh-hoa-13.jpg" target="_blank" rel="noopener" aria-label="Mở ảnh minh họa 13">
+                      <img src="mhb1-images/minh-hoa-13.jpg" loading="lazy" alt="Ảnh minh họa bài 01, trang 13" />
+                    </a>
+                    <figcaption>Minh họa 13</figcaption>
+                  </figure>
+                  <figure class="gallery-item">
+                    <a href="mhb1-images/minh-hoa-14.jpg" target="_blank" rel="noopener" aria-label="Mở ảnh minh họa 14">
+                      <img src="mhb1-images/minh-hoa-14.jpg" loading="lazy" alt="Ảnh minh họa bài 01, trang 14" />
+                    </a>
+                    <figcaption>Minh họa 14</figcaption>
+                  </figure>
+                  <figure class="gallery-item">
+                    <a href="mhb1-images/minh-hoa-15.jpg" target="_blank" rel="noopener" aria-label="Mở ảnh minh họa 15">
+                      <img src="mhb1-images/minh-hoa-15.jpg" loading="lazy" alt="Ảnh minh họa bài 01, trang 15" />
+                    </a>
+                    <figcaption>Minh họa 15</figcaption>
+                  </figure>
+                  <figure class="gallery-item">
+                    <a href="mhb1-images/minh-hoa-16.jpg" target="_blank" rel="noopener" aria-label="Mở ảnh minh họa 16">
+                      <img src="mhb1-images/minh-hoa-16.jpg" loading="lazy" alt="Ảnh minh họa bài 01, trang 16" />
+                    </a>
+                    <figcaption>Minh họa 16</figcaption>
+                  </figure>
+                  <figure class="gallery-item">
+                    <a href="mhb1-images/minh-hoa-17.jpg" target="_blank" rel="noopener" aria-label="Mở ảnh minh họa 17">
+                      <img src="mhb1-images/minh-hoa-17.jpg" loading="lazy" alt="Ảnh minh họa bài 01, trang 17" />
+                    </a>
+                    <figcaption>Minh họa 17</figcaption>
+                  </figure>
+                  </div>
+                </div>
+              </section>
 
-            <!-- BÀI 03 (b3.pdf) -->
+
+            <!-- BÀI 02 (b2.pdf) -->
             <article class="doc-card w2 reveal" id="week-2" aria-labelledby="wk2-title">
               <div class="doc-banner">
                 <svg class="banner-bloom" viewBox="0 0 100 100" fill="#fff" aria-hidden="true"><g transform="translate(50,50)"><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(0)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(72)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(144)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(216)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(288)"/><circle r="7" opacity="0.65"/></g></svg>
                 <div class="doc-banner-left">
-                  <span class="doc-kicker">Bài 03 · Khai thác học thuật</span>
+                  <span class="doc-kicker">Bài 02 · Khai thác học thuật</span>
                   <h3 class="doc-title" id="wk2-title">Tìm kiếm &amp; Đánh giá Thông tin</h3>
                 </div>
-                <a class="doc-open-btn" href="b3.pdf" target="_blank" rel="noopener">Mở toàn trang ↗</a>
+                <a class="doc-open-btn" href="b2.pdf" target="_blank" rel="noopener">Mở toàn trang ↗</a>
               </div>
               <div class="doc-body">
                 <p class="doc-desc">Sử dụng các toán tử tìm kiếm nâng cao như <em>site:</em>, <em>filetype:</em> và dấu ngoặc kép để tìm kiếm chính xác. Ghi lại, chụp màn hình và phân tích chất lượng, độ tin cậy của nguồn thông tin học thuật.</p>
@@ -1729,20 +1914,20 @@
                   </div>
                 </div>
                 <div class="pdf-stage">
-                  <iframe src="b3.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH" loading="lazy" title="Bài 03"></iframe>
+                  <iframe src="b2.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH" loading="lazy" title="Bài 02"></iframe>
                 </div>
               </div>
             </article>
 
-            <!-- BÀI 04 (b4.pdf) -->
+            <!-- BÀI 03 (b3.pdf) -->
             <article class="doc-card w3 reveal" id="week-3" aria-labelledby="wk3-title">
               <div class="doc-banner">
                 <svg class="banner-bloom" viewBox="0 0 100 100" fill="#fff" aria-hidden="true"><g transform="translate(50,50)"><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(0)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(72)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(144)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(216)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(288)"/><circle r="7" opacity="0.65"/></g></svg>
                 <div class="doc-banner-left">
-                  <span class="doc-kicker">Bài 04 · Tương tác cùng AI</span>
+                  <span class="doc-kicker">Bài 03 · Tương tác cùng AI</span>
                   <h3 class="doc-title" id="wk3-title">Viết Prompt Hiệu quả</h3>
                 </div>
-                <a class="doc-open-btn" href="b4.pdf" target="_blank" rel="noopener">Mở toàn trang ↗</a>
+                <a class="doc-open-btn" href="b3.pdf" target="_blank" rel="noopener">Mở toàn trang ↗</a>
               </div>
               <div class="doc-body">
                 <p class="doc-desc">Thử nghiệm 3 tác vụ học ngoại ngữ với ChatGPT ở nhiều cấp độ câu lệnh: từ đơn giản đến Prompt Engineering chuyên sâu (vai trò, bối cảnh, Bloom's Taxonomy). So sánh chất lượng phản hồi và phân tích cơ chế AI.</p>
@@ -1752,20 +1937,20 @@
                   </div>
                 </div>
                 <div class="pdf-stage">
-                  <iframe src="b4.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH" loading="lazy" title="Bài 04"></iframe>
+                  <iframe src="b3.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH" loading="lazy" title="Bài 03"></iframe>
                 </div>
               </div>
             </article>
 
-            <!-- BÀI 05 (b5.pdf) -->
+            <!-- BÀI 04 (b4.pdf) -->
             <article class="doc-card w4 reveal" id="week-4" aria-labelledby="wk4-title">
               <div class="doc-banner">
                 <svg class="banner-bloom" viewBox="0 0 100 100" fill="#fff" aria-hidden="true"><g transform="translate(50,50)"><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(0)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(72)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(144)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(216)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(288)"/><circle r="7" opacity="0.65"/></g></svg>
                 <div class="doc-banner-left">
-                  <span class="doc-kicker">Bài 05 · Làm việc nhóm số</span>
+                  <span class="doc-kicker">Bài 04 · Làm việc nhóm số</span>
                   <h3 class="doc-title" id="wk4-title">Hợp tác Trực tuyến</h3>
                 </div>
-                <a class="doc-open-btn" href="b5.pdf" target="_blank" rel="noopener">Mở toàn trang ↗</a>
+                <a class="doc-open-btn" href="b4.pdf" target="_blank" rel="noopener">Mở toàn trang ↗</a>
               </div>
               <div class="doc-body">
                 <p class="doc-desc">Thực hiện dự án nhóm về ảnh hưởng của mạng xã hội đến năng suất học tập với Google Docs (gợi ý chỉnh sửa, bình luận, lịch sử phiên bản), Google Drive, Zalo nhóm và Google Forms thu thập khảo sát.</p>
@@ -1775,20 +1960,20 @@
                   </div>
                 </div>
                 <div class="pdf-stage">
-                  <iframe src="b5.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH" loading="lazy" title="Bài 05"></iframe>
+                  <iframe src="b4.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH" loading="lazy" title="Bài 04"></iframe>
                 </div>
               </div>
             </article>
 
-            <!-- BÀI 06 (b6.pdf) -->
+            <!-- BÀI 05 (b5.pdf) -->
             <article class="doc-card w5 reveal" id="week-5" aria-labelledby="wk5-title">
               <div class="doc-banner">
                 <svg class="banner-bloom" viewBox="0 0 100 100" fill="#fff" aria-hidden="true"><g transform="translate(50,50)"><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(0)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(72)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(144)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(216)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(288)"/><circle r="7" opacity="0.65"/></g></svg>
                 <div class="doc-banner-left">
-                  <span class="doc-kicker">Bài 06 · Thiết kế &amp; AI tạo sinh</span>
+                  <span class="doc-kicker">Bài 05 · Thiết kế &amp; AI tạo sinh</span>
                   <h3 class="doc-title" id="wk5-title">Sáng tạo Nội dung với AI</h3>
                 </div>
-                <a class="doc-open-btn" href="b6.pdf" target="_blank" rel="noopener">Mở toàn trang ↗</a>
+                <a class="doc-open-btn" href="b5.pdf" target="_blank" rel="noopener">Mở toàn trang ↗</a>
               </div>
               <div class="doc-body">
                 <p class="doc-desc">Thiết kế Infographic A4 chủ đề <em>“Responsible Use of AI in Academic Learning”</em>, kết hợp ChatGPT để xây dựng nội dung và Canva AI để hoàn thiện bố cục trực quan, phù hợp với sinh viên Việt Nam.</p>
@@ -1798,20 +1983,20 @@
                   </div>
                 </div>
                 <div class="pdf-stage">
-                  <iframe src="b6.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH" loading="lazy" title="Bài 06"></iframe>
+                  <iframe src="b5.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH" loading="lazy" title="Bài 05"></iframe>
                 </div>
               </div>
             </article>
 
-            <!-- BÀI 07 (b7.pdf) -->
+            <!-- BÀI 06 (b6.pdf) -->
             <article class="doc-card w6 reveal" id="week-6" aria-labelledby="wk6-title">
               <div class="doc-banner">
                 <svg class="banner-bloom" viewBox="0 0 100 100" fill="#fff" aria-hidden="true"><g transform="translate(50,50)"><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(0)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(72)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(144)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(216)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(288)"/><circle r="7" opacity="0.65"/></g></svg>
                 <div class="doc-banner-left">
-                  <span class="doc-kicker">Bài 07 · Liêm chính học thuật</span>
+                  <span class="doc-kicker">Bài 06 · Liêm chính học thuật</span>
                   <h3 class="doc-title" id="wk6-title">AI có Trách nhiệm &amp; Đạo đức</h3>
                 </div>
-                <a class="doc-open-btn" href="b7.pdf" target="_blank" rel="noopener">Mở toàn trang ↗</a>
+                <a class="doc-open-btn" href="b6.pdf" target="_blank" rel="noopener">Mở toàn trang ↗</a>
               </div>
               <div class="doc-body">
                 <p class="doc-desc">Nghiên cứu chính sách sử dụng AI của ĐHQGHN và Trường Đại học Luật. Chuẩn bị bài thuyết trình về ứng dụng AI trong giáo dục và xây dựng bộ nguyên tắc đạo đức AI cá nhân.</p>
@@ -1821,7 +2006,7 @@
                   </div>
                 </div>
                 <div class="pdf-stage">
-                  <iframe src="b7.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH" loading="lazy" title="Bài 07"></iframe>
+                  <iframe src="b6.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH" loading="lazy" title="Bài 06"></iframe>
                 </div>
               </div>
             </article>
@@ -1860,12 +2045,12 @@
 
           <div class="rubric-list reveal d1">
             <div class="r-row top"><span class="r-idx">01</span><div><div class="r-title">Thiết kế &amp; Cấu trúc Portfolio</div><div class="r-desc">Bố cục sáng tạo, mềm mại; tích hợp đa phương tiện mượt mà và tối ưu trải nghiệm đọc.</div></div><span class="r-pts">3 điểm</span></div>
-            <div class="r-row"><span class="r-idx">02</span><div><div class="r-title">Bài 02: Quản lý tệp &amp; thư mục</div><div class="r-desc">Cấu trúc khoa học, quy tắc đặt tên sáng tạo và giải thích rõ cách tổ chức dữ liệu.</div></div><span class="r-pts">1 điểm</span></div>
-            <div class="r-row"><span class="r-idx">03</span><div><div class="r-title">Bài 03: Tìm kiếm &amp; đánh giá thông tin</div><div class="r-desc">Sử dụng linh hoạt 4+ toán tử; phân tích sâu chiến lược tìm kiếm và kiểm chứng nguồn tin.</div></div><span class="r-pts">1 điểm</span></div>
-            <div class="r-row"><span class="r-idx">04</span><div><div class="r-title">Bài 04: Viết Prompt hiệu quả</div><div class="r-desc">Thành thạo Prompt Engineering; so sánh sâu sắc cơ chế phản hồi của AI giữa các cấp độ.</div></div><span class="r-pts">1 điểm</span></div>
-            <div class="r-row"><span class="r-idx">05</span><div><div class="r-title">Bài 05: Hợp tác trực tuyến</div><div class="r-desc">Tích hợp tính năng cộng tác nâng cao; mô tả rõ quy trình tối ưu làm việc nhóm.</div></div><span class="r-pts">1 điểm</span></div>
-            <div class="r-row"><span class="r-idx">06</span><div><div class="r-title">Bài 06: Sáng tạo nội dung AI</div><div class="r-desc">Sản phẩm chuyên nghiệp, sáng tạo; kết hợp khéo léo công cụ AI và biên tập cá nhân.</div></div><span class="r-pts">1 điểm</span></div>
-            <div class="r-row"><span class="r-idx">07</span><div><div class="r-title">Bài 07: AI có trách nhiệm</div><div class="r-desc">Bộ nguyên tắc chi tiết, tư duy phản biện cao trước các thách thức đạo đức AI.</div></div><span class="r-pts">1 điểm</span></div>
+            <div class="r-row"><span class="r-idx">02</span><div><div class="r-title">Bài 01: Quản lý tệp &amp; thư mục</div><div class="r-desc">Cấu trúc khoa học, quy tắc đặt tên sáng tạo và giải thích rõ cách tổ chức dữ liệu.</div></div><span class="r-pts">1 điểm</span></div>
+            <div class="r-row"><span class="r-idx">03</span><div><div class="r-title">Bài 02: Tìm kiếm &amp; đánh giá thông tin</div><div class="r-desc">Sử dụng linh hoạt 4+ toán tử; phân tích sâu chiến lược tìm kiếm và kiểm chứng nguồn tin.</div></div><span class="r-pts">1 điểm</span></div>
+            <div class="r-row"><span class="r-idx">04</span><div><div class="r-title">Bài 03: Viết Prompt hiệu quả</div><div class="r-desc">Thành thạo Prompt Engineering; so sánh sâu sắc cơ chế phản hồi của AI giữa các cấp độ.</div></div><span class="r-pts">1 điểm</span></div>
+            <div class="r-row"><span class="r-idx">05</span><div><div class="r-title">Bài 04: Hợp tác trực tuyến</div><div class="r-desc">Tích hợp tính năng cộng tác nâng cao; mô tả rõ quy trình tối ưu làm việc nhóm.</div></div><span class="r-pts">1 điểm</span></div>
+            <div class="r-row"><span class="r-idx">06</span><div><div class="r-title">Bài 05: Sáng tạo nội dung AI</div><div class="r-desc">Sản phẩm chuyên nghiệp, sáng tạo; kết hợp khéo léo công cụ AI và biên tập cá nhân.</div></div><span class="r-pts">1 điểm</span></div>
+            <div class="r-row"><span class="r-idx">07</span><div><div class="r-title">Bài 06: AI có trách nhiệm</div><div class="r-desc">Bộ nguyên tắc chi tiết, tư duy phản biện cao trước các thách thức đạo đức AI.</div></div><span class="r-pts">1 điểm</span></div>
             <div class="r-row"><span class="r-idx">08</span><div><div class="r-title">Tổng kết &amp; Tự đánh giá</div><div class="r-desc">Phân tích sâu sắc sự trưởng thành và kế hoạch áp dụng kỹ năng trong tương lai.</div></div><span class="r-pts">1 điểm</span></div>
           </div>
         </div>
@@ -1890,7 +2075,7 @@
           <div class="ref-card reveal d1"><span class="ref-kicker">02 · Thử thách</span><h4>Khó khăn lớn nhất</h4><p>Viết Prompt Engineering hiệu quả đòi hỏi hiểu đúng nhu cầu của bản thân lẫn cách AI xử lý ngữ cảnh. Quá trình so sánh nhiều phiên bản rèn luyện sự kiên nhẫn và tư duy phân tích.</p></div>
           <div class="ref-card reveal d2"><span class="ref-kicker">03 · Ứng dụng</span><h4>Dự định tương lai</h4><p>Tiếp tục vận dụng toán tử tìm kiếm học thuật trong nghiên cứu ngành Luật kinh doanh, kết hợp AI để luyện ngoại ngữ và luôn giữ vững chuẩn mực liêm chính học thuật.</p></div>
           <div class="ref-card reveal"><span class="ref-kicker">04 · Cốt lõi</span><h4>Bài học quý giá nhất</h4><p>AI mở rộng tốc độ và ý tưởng, nhưng con người vẫn luôn là trung tâm. Biết đặt câu hỏi đúng, phản biện thông tin và chịu trách nhiệm với sản phẩm là điều máy móc không thay thế được.</p></div>
-          <div class="ref-card reveal d1"><span class="ref-kicker">05 · Dấu ấn</span><h4>Thành tựu nổi bật</h4><p>Hoàn thành trọn vẹn 6 bài tập với tinh thần chỉn chu, đặc biệt là dự án hợp tác nhóm trực tuyến ở Bài 05 và ấn phẩm Infographic kết hợp giữa ChatGPT và Canva AI ở Bài 06.</p></div>
+          <div class="ref-card reveal d1"><span class="ref-kicker">05 · Dấu ấn</span><h4>Thành tựu nổi bật</h4><p>Hoàn thành trọn vẹn 6 bài tập với tinh thần chỉn chu, đặc biệt là dự án hợp tác nhóm trực tuyến ở Bài 04 và ấn phẩm Infographic kết hợp giữa ChatGPT và Canva AI ở Bài 05.</p></div>
           <div class="ref-card reveal d2"><span class="ref-kicker">06 · Giao thoa</span><h4>Ngôn ngữ &amp; Công nghệ</h4><p>Việc học ngoại ngữ và khoa học xã hội không tách rời công nghệ. Khi kết hợp đúng cách, công nghệ trở thành trợ lực giúp học nhanh hơn, sâu hơn và sáng tạo hơn.</p></div>
         </div>
 
@@ -1947,6 +2132,17 @@
     const sections    = document.querySelectorAll('section[id]');
     const docCards    = document.querySelectorAll('.doc-card[id]');
     const railLinks   = document.querySelectorAll('.rail-link');
+    const illustrationToggle = document.getElementById('mhb1-illustration-toggle');
+    const illustrationPanel = document.getElementById('mhb1-gallery-panel');
+    if (illustrationToggle && illustrationPanel) {
+      illustrationToggle.addEventListener('click', () => {
+        const isOpen = illustrationToggle.getAttribute('aria-expanded') === 'true';
+        illustrationToggle.setAttribute('aria-expanded', String(!isOpen));
+        illustrationPanel.hidden = isOpen;
+        illustrationToggle.querySelector('.illustration-toggle-label').textContent =
+          isOpen ? 'Xem ảnh minh họa' : 'Ẩn ảnh minh họa';
+      });
+    }
 
     function onScroll() {
       const y = window.scrollY;
