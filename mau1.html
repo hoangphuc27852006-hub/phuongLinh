@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyễn Thị Linh · E-Portfolio | Trường Đại học Khoa học Xã hội và Nhân văn - ĐHQGHN</title>
+  <meta name="description" content="Hồ sơ học tập điện tử học phần Nhập môn Công nghệ số và Trí tuệ Nhân tạo của Nguyễn Thị Linh – MSV 25031187, Lớp K70B, Ngành Nhật Bản học, Trường Đại học Khoa học Xã hội và Nhân văn - ĐHQGHN." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ════════════════════════════════════════════════════════════
+       01 · DESIGN TOKENS — Golden-Hour Blossom Meadow
+       Soft sunset sky, sunlit meadow sage, delicate flower accents
+    ════════════════════════════════════════════════════════════ */
+    :root {
+      /* Warm sunlit surfaces */
+      --cream:          #fffaf5;
+      --paper:          #ffffff;
+      --blush-mist:     #fff1f0;
+      --peach-mist:     #fff4e8;
+      --meadow-mist:    #eff6ec;
+
+      /* High-contrast warm ink */
+      --ink:            #2e1f27;
+      --ink-2:          #59414d;
+      --ink-3:          #846b77;
+      --ink-4:          #ad95a0;
+
+      /* Sunset & meadow harmonious accents */
+      --sunset-rose:    #d45269;
+      --sunset-coral:   #e06d5a;
+      --sunset-amber:   #d98b43;
+      --sunset-plum:    #92527e;
+      --meadow:         #3d7a55;
+      --meadow-soft:    #6ea375;
+
+      /* Smooth signature gradients */
+      --grad-sunset:    linear-gradient(125deg, #e57a5c 0%, #d45269 52%, #a25b8e 100%);
+      --grad-meadow:    linear-gradient(125deg, #3d7a55 0%, #6ba372 56%, #9ec480 100%);
+      --grad-dusk:      linear-gradient(140deg, #3b2234 0%, #6c334a 48%, #a1565c 100%);
+      --grad-sky:       linear-gradient(180deg, #fff5e6 0%, #ffe6d5 34%, #fadce2 66%, #e7f2e3 100%);
+
+      /* Soft borders & warm shadows */
+      --border:         rgba(92, 54, 68, 0.09);
+      --border-strong:  rgba(212, 82, 105, 0.24);
+      --shadow-xs:      0 2px 8px rgba(110, 56, 68, 0.05);
+      --shadow-sm:      0 10px 28px -6px rgba(110, 56, 68, 0.09), 0 2px 8px rgba(110, 56, 68, 0.04);
+      --shadow-md:      0 22px 52px -14px rgba(120, 58, 72, 0.14), 0 4px 14px rgba(110, 56, 68, 0.05);
+      --shadow-lg:      0 32px 72px -18px rgba(110, 52, 68, 0.18);
+
+      /* Typography & geometry */
+      --font-serif:     'Lora', Georgia, serif;
+      --font-sans:      'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      --container:      1320px;
+      --r-sm:           12px;
+      --r-md:           20px;
+      --r-lg:           28px;
+      --r-xl:           36px;
+      --ease:           cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       02 · BASE & RESET
+    ════════════════════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.72;
+      overflow-x: hidden;
+    }
+    img, svg { display: block; max-width: 100%; }
+    button, a { font-family: inherit; }
+
+    /* Soft warm scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #fff4ec; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #e59886, #d46a7d);
+      border-radius: 99px;
+      border: 2px solid #fff4ec;
+    }
+
+    .wrap {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 28px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       03 · FLOATING PETAL-GLASS NAVBAR
+    ════════════════════════════════════════════════════════════ */
+    .nav-shell {
+      position: fixed;
+      top: 16px;
+      left: 0; right: 0;
+      z-index: 950;
+      padding: 0 20px;
+      pointer-events: none;
+    }
+    .nav-bar {
+      pointer-events: auto;
+      max-width: 1120px;
+      margin: 0 auto;
+      height: 60px;
+      padding: 0 10px 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-radius: 99px;
+      background: rgba(255, 251, 247, 0.78);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 12px 32px -10px rgba(120, 58, 72, 0.14), inset 0 0 0 1px rgba(120, 58, 72, 0.05);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s var(--ease), box-shadow 0.3s var(--ease);
+    }
+    .nav-bar.scrolled {
+      background: rgba(255, 252, 249, 0.92);
+      box-shadow: 0 16px 40px -12px rgba(120, 58, 72, 0.18), inset 0 0 0 1px rgba(120, 58, 72, 0.07);
+    }
+    .nav-progress {
+      position: absolute;
+      bottom: 0; left: 0;
+      height: 2.5px;
+      width: 0;
+      background: linear-gradient(90deg, #e58958, #d45269, #6ba372);
+      transition: width 0.08s linear;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 1.04rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .brand-flower {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffe5d9, #ffd6e0);
+      border: 1px solid rgba(212, 82, 105, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+    }
+    .nav-menu a {
+      text-decoration: none;
+      color: var(--ink-2);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 8px 15px;
+      border-radius: 99px;
+      transition: color 0.22s, background 0.22s;
+      white-space: nowrap;
+    }
+    .nav-menu a:hover { color: var(--sunset-rose); background: rgba(212, 82, 105, 0.07); }
+    .nav-menu a.active {
+      color: var(--sunset-rose);
+      background: var(--blush-mist);
+      font-weight: 600;
+    }
+    .nav-cta {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 99px;
+      background: var(--grad-sunset);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px -4px rgba(212, 82, 105, 0.38);
+      transition: transform 0.25s var(--ease), filter 0.25s;
+    }
+    .nav-cta:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .nav-toggle {
+      display: none;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .nav-toggle span {
+      width: 16px; height: 1.8px;
+      background: var(--ink);
+      border-radius: 2px;
+      transition: transform 0.3s var(--ease);
+    }
+    .nav-toggle.open span:nth-child(1) { transform: translateY(3.4px) rotate(45deg); }
+    .nav-toggle.open span:nth-child(2) { transform: translateY(-3.4px) rotate(-45deg); }
+
+    /* ════════════════════════════════════════════════════════════
+       04 · JAPANESE GOLDEN-HOUR HERO (Mount Fuji, Sakura & Torii)
+    ════════════════════════════════════════════════════════════ */
+    #hero {
+      position: relative;
+      padding: 128px 0 185px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 73% 36%, rgba(255, 212, 148, 0.68) 0%, rgba(255, 168, 138, 0.30) 24%, transparent 56%),
+        radial-gradient(ellipse 68% 54% at 14% 16%, rgba(255, 200, 216, 0.56), transparent 65%),
+        radial-gradient(ellipse 56% 44% at 52% 84%, rgba(206, 194, 224, 0.34), transparent 66%),
+        linear-gradient(180deg, #fff8ee 0%, #ffe2cd 36%, #f8d4df 68%, #e9e0f0 100%);
+    }
+
+    /* Subtle Japanese washi Seigaiha texture on Hero sky */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='none' stroke='%238c4e64' stroke-width='0.9'%3E%3Ccircle cx='32' cy='32' r='26'/%3E%3Ccircle cx='32' cy='32' r='19'/%3E%3Ccircle cx='32' cy='32' r='12'/%3E%3Ccircle cx='0' cy='32' r='26'/%3E%3Ccircle cx='0' cy='32' r='19'/%3E%3Ccircle cx='0' cy='32' r='12'/%3E%3Ccircle cx='64' cy='32' r='26'/%3E%3Ccircle cx='64' cy='32' r='19'/%3E%3Ccircle cx='64' cy='32' r='12'/%3E%3C/g%3E%3C/svg%3E");
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.3) 55%, transparent 88%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.3) 55%, transparent 88%);
+    }
+
+    /* Upper-left delicate sakura branch framing */
+    .sakura-branch-bg {
+      position: absolute;
+      top: 48px; left: -12px;
+      width: min(360px, 42vw);
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    /* Illustrated Mount Fuji, Kasumi Clouds & Torii Sunset Backdrop */
+    .meadow-backdrop {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      width: 100%;
+      height: 310px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Delicate drifting petals */
+    .petal-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .drift-petal {
+      position: absolute;
+      opacity: 0.62;
+      animation: petalFloat 12s ease-in-out infinite alternate;
+    }
+    .drift-petal.p1 { top: 14%; left: 6%;  width: 24px; animation-duration: 13s; }
+    .drift-petal.p2 { top: 24%; right: 8%; width: 20px; animation-duration: 15s; animation-delay: -4s; }
+    .drift-petal.p3 { top: 56%; left: 4%;  width: 18px; animation-duration: 11s; animation-delay: -2s; }
+    .drift-petal.p4 { top: 44%; right: 3%; width: 22px; animation-duration: 14s; animation-delay: -6s; }
+    .drift-petal.p5 { top: 12%; left: 46%; width: 16px; animation-duration: 16s; animation-delay: -8s; opacity: 0.45; }
+    @keyframes petalFloat {
+      0%   { transform: translate(0, 0) rotate(-14deg); }
+      50%  { transform: translate(16px, -18px) rotate(12deg); }
+      100% { transform: translate(-10px, 14px) rotate(-22deg); }
+    }
+
+    .hero-bento {
+      display: grid;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .hero-main {
+      background: rgba(255, 253, 250, 0.80);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: var(--shadow-md);
+      border-radius: var(--r-xl);
+      padding: 50px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Delicate blossom line-art corner watermark */
+    .hero-sprig {
+      position: absolute;
+      top: -12px; right: -8px;
+      width: 165px;
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 15px;
+      border-radius: 99px;
+      background: linear-gradient(125deg, rgba(255, 238, 224, 0.9), rgba(255, 230, 236, 0.9));
+      border: 1px solid rgba(212, 82, 105, 0.18);
+      color: #a83c52;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      width: fit-content;
+      margin-bottom: 22px;
+    }
+
+    /* Uniform single font, single color, upright graceful serif */
+    .hero-name {
+      font-family: var(--font-serif);
+      font-size: clamp(2.65rem, 5vw, 4.15rem);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    .hero-role {
+      font-size: clamp(0.98rem, 1.35vw, 1.1rem);
+      color: var(--ink-2);
+      max-width: 530px;
+      line-height: 1.75;
+    }
+    .hero-role strong { color: var(--ink); font-weight: 600; }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-sunset {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: 99px;
+      background: var(--grad-sunset);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 12px 26px -6px rgba(212, 82, 105, 0.42);
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), filter 0.25s;
+    }
+    .btn-sunset:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 34px -8px rgba(212, 82, 105, 0.48);
+      filter: brightness(1.05);
+    }
+    .btn-meadow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(61, 122, 85, 0.26);
+      color: var(--meadow);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.25s var(--ease);
+    }
+    .btn-meadow:hover {
+      background: var(--meadow-mist);
+      border-color: var(--meadow);
+      transform: translateY(-2px);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+    }
+    .metric-val {
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      font-weight: 600;
+      line-height: 1.05;
+      background: var(--grad-sunset);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-lbl {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ink-3);
+      margin-top: 4px;
+    }
+
+    /* Right side: Soft arched portrait + warm dusk ID card */
+    .hero-side {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: 20px;
+    }
+    .portrait-card {
+      position: relative;
+      border-radius: 180px 180px var(--r-xl) var(--r-xl);
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow: var(--shadow-md);
+      padding: 10px;
+      min-height: 335px;
+    }
+    .portrait-inner {
+      position: relative;
+      width: 100%; height: 100%;
+      border-radius: 170px 170px calc(var(--r-xl) - 8px) calc(var(--r-xl) - 8px);
+      overflow: hidden;
+      background: linear-gradient(155deg, #ffe7d6, #f7d9e3);
+    }
+    .portrait-inner img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transition: transform 0.9s var(--ease);
+    }
+    .portrait-card:hover .portrait-inner img { transform: scale(1.03); }
+    .portrait-badge {
+      position: absolute;
+      left: 50%; bottom: 18px;
+      transform: translateX(-50%);
+      padding: 7px 16px;
+      border-radius: 99px;
+      background: rgba(46, 31, 39, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    /* Warm dusk plum student ID card */
+    .id-card {
+      border-radius: var(--r-lg);
+      background: var(--grad-dusk);
+      color: #fff;
+      padding: 24px 26px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .id-card::before {
+      content: '';
+      position: absolute;
+      top: -45px; right: -35px;
+      width: 155px; height: 155px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 198, 150, 0.34), transparent 70%);
+      pointer-events: none;
+    }
+    .id-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .id-chip {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ffd5be;
+    }
+    .id-term { font-size: 0.72rem; color: rgba(255, 255, 255, 0.74); }
+    .id-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 18px;
+    }
+    .id-item small {
+      display: block;
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.58);
+      margin-bottom: 2px;
+    }
+    .id-item span { font-size: 0.92rem; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+    .id-item.full { grid-column: 1 / -1; }
+    .id-item.full span { font-size: 0.84rem; font-weight: 500; color: rgba(255, 255, 255, 0.92); }
+
+    /* Soft seamless wave divider under hero */
+    .hero-wave {
+      position: absolute;
+      left: 0; right: 0; bottom: -1px;
+      width: 100%; height: 64px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       05 · SHARED SECTION HEADER
+    ════════════════════════════════════════════════════════════ */
+    .band { padding: 92px 0; position: relative; }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px 44px;
+      margin-bottom: 42px;
+      flex-wrap: wrap;
+    }
+    .sec-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sunset-rose);
+      margin-bottom: 10px;
+    }
+    .sec-tag svg { flex-shrink: 0; }
+    .sec-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.95rem, 3.3vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--ink);
+    }
+    .sec-sub {
+      max-width: 440px;
+      font-size: 0.93rem;
+      color: var(--ink-2);
+      line-height: 1.75;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       06 · OVERVIEW BENTO — Soft Washi Seigaiha & Blossom Mist
+    ════════════════════════════════════════════════════════════ */
+    #overview {
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='none' stroke='%239b6679' stroke-opacity='0.055' stroke-width='0.9'%3E%3Ccircle cx='32' cy='32' r='26'/%3E%3Ccircle cx='32' cy='32' r='19'/%3E%3Ccircle cx='32' cy='32' r='12'/%3E%3Ccircle cx='0' cy='32' r='26'/%3E%3Ccircle cx='0' cy='32' r='19'/%3E%3Ccircle cx='0' cy='32' r='12'/%3E%3Ccircle cx='64' cy='32' r='26'/%3E%3Ccircle cx='64' cy='32' r='19'/%3E%3Ccircle cx='64' cy='32' r='12'/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(ellipse 46% 52% at 6% 30%, rgba(168, 206, 168, 0.18), transparent 65%),
+        radial-gradient(ellipse 48% 52% at 94% 70%, rgba(250, 198, 208, 0.24), transparent 65%),
+        linear-gradient(180deg, #f3eef3 0%, #fffaf5 100%);
+    }
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 22px;
+    }
+    .bento-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: var(--r-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+    .bento-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+    .bento-about {
+      grid-column: span 7;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 26px;
+      position: relative;
+      overflow: hidden;
+    }
+    .bento-about h3 {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .bento-about p {
+      font-size: 0.94rem;
+      color: var(--ink-2);
+      line-height: 1.85;
+      margin-bottom: 12px;
+    }
+    .bento-about p:last-child { margin-bottom: 0; }
+    .goal-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .goal-chip {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: linear-gradient(135deg, #fff8f3, #f3f9f0);
+      border: 1px solid rgba(61, 122, 85, 0.14);
+      border-radius: 99px;
+      padding: 7px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .goal-chip i {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--grad-sunset);
+      display: inline-block;
+    }
+
+    /* Warm dusk skills panel with sunset-meadow meters */
+    .bento-skills {
+      grid-column: span 5;
+      background: var(--grad-dusk);
+      color: #fff;
+      border: none;
+      position: relative;
+      overflow: hidden;
+    }
+    .bento-skills::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: -45px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 192, 138, 0.25), transparent 70%);
+      pointer-events: none;
+    }
+    .bento-skills h3 {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .bento-skills .sub {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.68);
+      margin-bottom: 22px;
+    }
+    .meter-list { display: flex; flex-direction: column; gap: 13px; position: relative; z-index: 1; }
+    .meter-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.81rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 5px;
+    }
+    .meter-top b { color: #ffd4b8; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .meter-track {
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #ffd19c, #ff8fa3, #a8d5a2);
+      transition: width 1.25s var(--ease);
+    }
+
+    /* Horizontal 6-step floral meadow journey strip */
+    .journey-ribbon {
+      grid-column: span 12;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+      margin-top: 6px;
+    }
+    .journey-step {
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.25s;
+    }
+    .journey-step::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--step-grad);
+    }
+    .journey-step:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+    .step-code {
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--step-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .step-title { font-size: 0.88rem; font-weight: 600; color: var(--ink); line-height: 1.4; }
+    .step-hint { font-size: 0.74rem; color: var(--ink-3); margin-top: auto; }
+
+    /* ════════════════════════════════════════════════════════════
+       07 · 6-WEEK VERTICAL SHOWCASE — Subtle Japanese Asanoha Paper
+    ════════════════════════════════════════════════════════════ */
+    #showcase {
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%239c6472' stroke-opacity='0.04' stroke-width='0.8'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Cpath d='M30 0 V60 M0 30 H60 M0 0 L60 60 M60 0 L0 60'/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(ellipse 42% 36% at 96% 18%, rgba(255, 214, 186, 0.22), transparent 65%),
+        radial-gradient(ellipse 44% 38% at 4% 58%, rgba(196, 224, 190, 0.18), transparent 65%),
+        radial-gradient(ellipse 42% 36% at 92% 86%, rgba(248, 202, 216, 0.22), transparent 65%),
+        linear-gradient(180deg, #fffaf5 0%, #fffdfd 50%, #fff7f2 100%);
+      padding: 96px 0 112px;
+      border-top: 1px solid var(--border);
+    }
+    .showcase-layout {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .side-rail {
+      position: sticky;
+      top: 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 14px;
+      background: rgba(255, 252, 248, 0.86);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-xs);
+    }
+    .rail-head {
+      padding: 4px 10px 10px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .rail-link {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 11px;
+      border-radius: 14px;
+      color: var(--ink-2);
+      font-size: 0.83rem;
+      font-weight: 500;
+      transition: all 0.25s var(--ease);
+    }
+    .rail-num {
+      width: 25px; height: 25px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--ink-3);
+      font-family: var(--font-serif);
+      font-size: 0.74rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.25s var(--ease);
+    }
+    .rail-link:hover { background: rgba(255, 255, 255, 0.9); color: var(--ink); }
+    .rail-link.active {
+      background: #fff;
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: var(--shadow-xs);
+    }
+    .rail-link.active .rail-num {
+      background: var(--item-grad);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .docs-stack { display: flex; flex-direction: column; gap: 58px; }
+    .doc-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 96px;
+      transition: box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
+    }
+    .doc-card:hover { box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+
+    .doc-banner {
+      padding: 30px 34px;
+      background: var(--card-grad);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+    .doc-banner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 86% 18%, rgba(255, 245, 224, 0.30) 0%, transparent 52%);
+      pointer-events: none;
+    }
+    /* Soft botanical watermark flower in banner corner */
+    .banner-bloom {
+      position: absolute;
+      right: 120px; bottom: -26px;
+      width: 112px; height: 112px;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+    .doc-banner-left { position: relative; z-index: 1; }
+    .doc-kicker {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 4px 13px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+      backdrop-filter: blur(8px);
+    }
+    .doc-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.38rem, 2.2vw, 1.78rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      color: #fff;
+    }
+    .doc-open-btn {
+      position: relative;
+      z-index: 1;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      color: #fff;
+      font-size: 0.79rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      transition: background 0.25s, transform 0.25s var(--ease);
+      white-space: nowrap;
+    }
+    .doc-open-btn:hover { background: rgba(255, 255, 255, 0.34); transform: translateY(-1px); }
+
+    .doc-body { padding: 26px 30px 30px; }
+    .doc-desc {
+      font-size: 0.93rem;
+      color: var(--ink-2);
+      line-height: 1.82;
+      max-width: 78ch;
+      margin-bottom: 18px;
+    }
+    .doc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .doc-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .doc-tag {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      background: #fff7f2;
+      border: 1px solid rgba(110, 56, 68, 0.1);
+      padding: 5px 13px;
+      border-radius: 99px;
+    }
+
+    /* Soft pill switcher for Week 5 (single viewer) */
+    .doc-switch {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 99px;
+      background: var(--blush-mist);
+      border: 1px solid rgba(212, 82, 105, 0.16);
+      gap: 2px;
+    }
+    .doc-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 0.79rem;
+      font-weight: 600;
+      padding: 7px 18px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.28s var(--ease);
+      white-space: nowrap;
+    }
+    .doc-tab:hover { color: var(--sunset-rose); }
+    .doc-tab.active {
+      background: var(--grad-sunset);
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(212, 82, 105, 0.3);
+    }
+
+    /* Frameless PDF stage (#toolbar=0&navpanes=0 hides built-in filename bar) */
+    .pdf-stage {
+      border-radius: var(--r-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #fffcf9;
+    }
+    .pdf-stage iframe {
+      width: 100%;
+      height: 86vh;
+      min-height: 780px;
+      border: none;
+      display: block;
+      background: #fffcf9;
+      transition: opacity 0.28s var(--ease);
+    }
+    .pdf-stage iframe.switching { opacity: 0.18; }
+
+    /* Harmonious sunset-to-meadow smooth chapter palettes */
+    .w1 { --card-grad: linear-gradient(125deg, #3c7b56 0%, #6ba570 100%); --item-grad: linear-gradient(125deg, #3c7b56, #6ba570); --step-grad: linear-gradient(90deg, #3c7b56, #7cb479); }
+    .w2 { --card-grad: linear-gradient(125deg, #d98245 0%, #e8ab61 100%); --item-grad: linear-gradient(125deg, #d98245, #e8ab61); --step-grad: linear-gradient(90deg, #d98245, #e8ab61); }
+    .w3 { --card-grad: linear-gradient(125deg, #df685c 0%, #ed967a 100%); --item-grad: linear-gradient(125deg, #df685c, #ed967a); --step-grad: linear-gradient(90deg, #df685c, #ed967a); }
+    .w4 { --card-grad: linear-gradient(125deg, #4b8a7d 0%, #86b89e 100%); --item-grad: linear-gradient(125deg, #4b8a7d, #86b89e); --step-grad: linear-gradient(90deg, #4b8a7d, #86b89e); }
+    .w5 { --card-grad: linear-gradient(125deg, #cc4e6e 0%, #e58399 100%); --item-grad: linear-gradient(125deg, #cc4e6e, #e58399); --step-grad: linear-gradient(90deg, #cc4e6e, #e58399); }
+    .w6 { --card-grad: linear-gradient(125deg, #7f4c76 0%, #b47491 100%); --item-grad: linear-gradient(125deg, #7f4c76, #b47491); --step-grad: linear-gradient(90deg, #7f4c76, #b47491); }
+
+    /* ════════════════════════════════════════════════════════════
+       08 · RUBRIC SCORECARD — Soft Seigaiha & Dusk Summary
+    ════════════════════════════════════════════════════════════ */
+    #rubric {
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='none' stroke='%238c4e64' stroke-opacity='0.05' stroke-width='0.9'%3E%3Ccircle cx='32' cy='32' r='26'/%3E%3Ccircle cx='32' cy='32' r='19'/%3E%3Ccircle cx='32' cy='32' r='12'/%3E%3Ccircle cx='0' cy='32' r='26'/%3E%3Ccircle cx='0' cy='32' r='19'/%3E%3Ccircle cx='0' cy='32' r='12'/%3E%3Ccircle cx='64' cy='32' r='26'/%3E%3Ccircle cx='64' cy='32' r='19'/%3E%3Ccircle cx='64' cy='32' r='12'/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(ellipse 52% 48% at 15% 20%, rgba(255, 222, 198, 0.34), transparent 65%),
+        radial-gradient(ellipse 46% 52% at 88% 82%, rgba(212, 200, 228, 0.30), transparent 65%),
+        linear-gradient(180deg, #fff5ee 0%, #f5eef4 100%);
+      border-top: 1px solid var(--border);
+    }
+    .rubric-layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .rubric-summary {
+      background: var(--grad-dusk);
+      color: #fff;
+      border-radius: var(--r-xl);
+      padding: 38px 32px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .rubric-summary::before {
+      content: '';
+      position: absolute;
+      top: -40px; left: -30px;
+      width: 190px; height: 190px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 200, 148, 0.34), transparent 70%);
+      pointer-events: none;
+    }
+    .rubric-big {
+      font-family: var(--font-serif);
+      font-size: 4.2rem;
+      font-weight: 600;
+      line-height: 1;
+      background: linear-gradient(125deg, #fff 0%, #ffd5be 55%, #b8e0b4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin: 14px 0 6px;
+    }
+    .rubric-big-sub { font-size: 0.9rem; color: rgba(255, 255, 255, 0.76); margin-bottom: 26px; }
+    .rubric-break {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.85rem;
+    }
+    .rubric-break div { display: flex; justify-content: space-between; color: rgba(255, 255, 255, 0.86); }
+    .rubric-break strong { color: #fff; font-weight: 600; }
+
+    .rubric-list {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .r-row {
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.25s;
+    }
+    .r-row:last-child { border-bottom: none; }
+    .r-row:hover { background: #fff9f5; }
+    .r-idx { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 600; color: var(--sunset-rose); }
+    .r-title { font-size: 0.95rem; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+    .r-desc { font-size: 0.83rem; color: var(--ink-3); line-height: 1.55; }
+    .r-pts {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 99px;
+      background: var(--meadow-mist);
+      color: var(--meadow);
+      white-space: nowrap;
+    }
+    .r-row.top .r-pts {
+      background: linear-gradient(125deg, #ffe7e1, #fbe1ea);
+      color: #a83c52;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       09 · REFLECTION — Warm Sunset-Dusk Chapter
+    ════════════════════════════════════════════════════════════ */
+    #reflection {
+      position: relative;
+      overflow: hidden;
+      background: var(--grad-dusk);
+      color: #fff;
+      padding: 108px 0;
+    }
+    #reflection::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='none' stroke='%23ffd8c2' stroke-opacity='0.06' stroke-width='0.9'%3E%3Ccircle cx='32' cy='32' r='26'/%3E%3Ccircle cx='32' cy='32' r='19'/%3E%3Ccircle cx='32' cy='32' r='12'/%3E%3Ccircle cx='0' cy='32' r='26'/%3E%3Ccircle cx='0' cy='32' r='19'/%3E%3Ccircle cx='0' cy='32' r='12'/%3E%3Ccircle cx='64' cy='32' r='26'/%3E%3Ccircle cx='64' cy='32' r='19'/%3E%3Ccircle cx='64' cy='32' r='12'/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(ellipse 46% 52% at 86% 16%, rgba(255, 198, 146, 0.28), transparent 64%),
+        radial-gradient(ellipse 44% 48% at 10% 88%, rgba(242, 168, 190, 0.18), transparent 64%);
+      pointer-events: none;
+    }
+    #reflection .sec-tag { color: #ffd4b8; }
+    #reflection .sec-title { color: #fff; }
+    #reflection .sec-sub { color: rgba(255, 255, 255, 0.78); }
+
+    .ref-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .ref-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--r-lg);
+      padding: 30px 26px;
+      transition: background 0.3s, border-color 0.3s, transform 0.35s var(--ease);
+    }
+    .ref-card:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 212, 184, 0.44);
+      transform: translateY(-4px);
+    }
+    .ref-kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ffd4b8;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .ref-card h4 { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600; color: #fff; margin-bottom: 10px; }
+    .ref-card p { font-size: 0.88rem; color: rgba(255, 255, 255, 0.82); line-height: 1.82; }
+
+    .quote-block {
+      max-width: 780px;
+      margin: 70px auto 0;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      text-align: center;
+    }
+    .quote-block blockquote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.32rem, 2.3vw, 1.72rem);
+      line-height: 1.62;
+      color: #fffaf5;
+      margin-bottom: 12px;
+    }
+    .quote-block cite {
+      font-style: normal;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #ffd4b8;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       10 · CLEAN WARM FOOTER
+    ════════════════════════════════════════════════════════════ */
+    footer {
+      background: #fffaf5;
+      border-top: 1px solid var(--border);
+      padding: 46px 0 36px;
+    }
+    .foot-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px 36px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .foot-name { font-family: var(--font-serif); font-size: 1.24rem; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+    .foot-info { font-size: 0.84rem; color: var(--ink-3); line-height: 1.7; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 18px; list-style: none; }
+    .foot-links a { text-decoration: none; font-size: 0.84rem; font-weight: 500; color: var(--ink-2); transition: color 0.2s; }
+    .foot-links a:hover { color: var(--sunset-rose); }
+    .foot-bottom {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.77rem;
+      color: var(--ink-4);
+    }
+
+    /* Soft floating back-to-top */
+    #back-top {
+      position: fixed;
+      right: 24px; bottom: 24px;
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 252, 249, 0.94);
+      backdrop-filter: blur(12px);
+      color: var(--sunset-rose);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+      transition: all 0.3s var(--ease);
+      z-index: 800;
+    }
+    #back-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    #back-top:hover { background: var(--grad-sunset); color: #fff; border-color: transparent; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.06s; }
+    .d2 { transition-delay: 0.12s; }
+    .d3 { transition-delay: 0.18s; }
+
+    /* ════════════════════════════════════════════════════════════
+       11 · RESPONSIVE
+    ════════════════════════════════════════════════════════════ */
+    @media (max-width: 1120px) {
+      .journey-ribbon { grid-template-columns: repeat(3, 1fr); }
+      .showcase-layout { grid-template-columns: 1fr; }
+      .side-rail {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        border-radius: var(--r-md);
+      }
+      .rail-head { display: none; }
+      .rubric-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 960px) {
+      .hero-bento { grid-template-columns: 1fr; }
+      .hero-side { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .portrait-card { min-height: 300px; }
+      .bento-about, .bento-skills { grid-column: span 12; }
+      .ref-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .wrap { padding: 0 18px; }
+      #hero { padding: 100px 0 132px; }
+      .meadow-backdrop { height: 190px; }
+      .hero-main { padding: 34px 26px; }
+      .hero-side { grid-template-columns: 1fr; }
+      .band { padding: 70px 0; }
+      .journey-ribbon { grid-template-columns: repeat(2, 1fr); }
+      .doc-banner { padding: 22px 20px; }
+      .banner-bloom { display: none; }
+      .doc-body { padding: 20px 16px 22px; }
+      .pdf-stage iframe { height: 70vh; min-height: 520px; }
+      .r-row { grid-template-columns: 36px 1fr; gap: 10px 12px; padding: 18px 20px; }
+      .r-pts { grid-column: 2; justify-self: start; }
+      .ref-grid { grid-template-columns: 1fr; }
+      .nav-cta { display: none; }
+      .nav-toggle { display: flex; }
+      .nav-menu {
+        position: fixed;
+        top: 86px; left: 20px; right: 20px;
+        background: rgba(255, 252, 249, 0.98);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--border);
+        border-radius: var(--r-md);
+        padding: 12px;
+        flex-direction: column;
+        align-items: stretch;
+        box-shadow: var(--shadow-lg);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition: all 0.25s var(--ease);
+      }
+      .nav-menu.open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+      .nav-menu a { padding: 12px 16px; border-radius: 10px; }
+    }
+    @media (max-width: 480px) {
+      .hero-metrics { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .metric-val { font-size: 1.5rem; }
+      .journey-ribbon { grid-template-columns: 1fr; }
+      .id-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+      html { scroll-behavior: auto; }
+    }
+    /* Hoa và bướm chuyển động */
+    .bloom-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: bloomSway 3.6s ease-in-out infinite alternate; }
+    @keyframes bloomSway { from { transform: rotate(-7deg); } to { transform: rotate(8deg); } }
+    .butterfly { animation: flutter 11s ease-in-out infinite alternate; }
+    .wings { transform-box: fill-box; transform-origin: center; animation: flap .45s ease-in-out infinite alternate; }
+    @keyframes flutter { 0% { transform: translate(-40px,8px); } 50% { transform: translate(30px,-22px); } 100% { transform: translate(95px,4px); } }
+    @keyframes flap { to { transform: scaleX(.35); } }
+    @media (prefers-reduced-motion: reduce) { .bloom-sway, .butterfly, .wings { animation: none !important; } }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════════════════════════
+       FLOATING PETAL-GLASS NAVBAR
+  ════════════════════════════════════════════════════════════ -->
+  <div class="nav-shell">
+    <header class="nav-bar" id="navbar">
+      <a class="brand" href="#hero">
+        <span class="brand-flower" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <g transform="translate(12,12)">
+              <ellipse cx="0" cy="-5.2" rx="2.5" ry="4.4" fill="#d45269" opacity="0.88" transform="rotate(0)"/>
+              <ellipse cx="0" cy="-5.2" rx="2.5" ry="4.4" fill="#e0746b" opacity="0.82" transform="rotate(72)"/>
+              <ellipse cx="0" cy="-5.2" rx="2.5" ry="4.4" fill="#d45269" opacity="0.88" transform="rotate(144)"/>
+              <ellipse cx="0" cy="-5.2" rx="2.5" ry="4.4" fill="#e0746b" opacity="0.82" transform="rotate(216)"/>
+              <ellipse cx="0" cy="-5.2" rx="2.5" ry="4.4" fill="#d45269" opacity="0.88" transform="rotate(288)"/>
+              <circle r="2.2" fill="#f2c47d"/>
+            </g>
+          </svg>
+        </span>
+        <span>Nguyễn Thị Linh</span>
+      </a>
+      <nav aria-label="Điều hướng chính">
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#overview">Tổng quan</a></li>
+          <li><a href="#showcase">6 Bài tập</a></li>
+          <li><a href="#rubric">Đánh giá</a></li>
+          <li><a href="#reflection">Tổng kết</a></li>
+        </ul>
+      </nav>
+      <a class="nav-cta" href="#showcase">Xem bài tập</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Mở menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <div class="nav-progress" id="progress-bar" aria-hidden="true"></div>
+    </header>
+  </div>
+
+  <main>
+    <!-- ════════════════════════════════════════════════════════════
+         SUNSET BLOSSOM MEADOW HERO
+    ════════════════════════════════════════════════════════════ -->
+    <section id="hero" aria-labelledby="hero-title">
+      <!-- Drifting notched Sakura petals -->
+      <div class="petal-layer" aria-hidden="true">
+        <svg class="drift-petal p1" viewBox="0 0 32 32" fill="none"><path d="M16 29 C7 22 4 12 9 5 C12 2 14.8 4 16 8 C17.2 4 20 2 23 5 C28 12 25 22 16 29Z" fill="#f4a8b8"/></svg>
+        <svg class="drift-petal p2" viewBox="0 0 32 32" fill="none"><path d="M16 29 C7 22 4 12 9 5 C12 2 14.8 4 16 8 C17.2 4 20 2 23 5 C28 12 25 22 16 29Z" fill="#fbc8d2"/></svg>
+        <svg class="drift-petal p3" viewBox="0 0 32 32" fill="none"><path d="M16 29 C7 22 4 12 9 5 C12 2 14.8 4 16 8 C17.2 4 20 2 23 5 C28 12 25 22 16 29Z" fill="#f7b9a4"/></svg>
+        <svg class="drift-petal p4" viewBox="0 0 32 32" fill="none"><path d="M16 29 C7 22 4 12 9 5 C12 2 14.8 4 16 8 C17.2 4 20 2 23 5 C28 12 25 22 16 29Z" fill="#f4a8b8"/></svg>
+        <svg class="drift-petal p5" viewBox="0 0 32 32" fill="none"><path d="M16 29 C7 22 4 12 9 5 C12 2 14.8 4 16 8 C17.2 4 20 2 23 5 C28 12 25 22 16 29Z" fill="#ffe0e8"/></svg>
+      </div>
+
+      <!-- Arching Sakura Branch upper-left accent -->
+      <svg class="sakura-branch-bg" viewBox="0 0 380 220" fill="none" aria-hidden="true">
+        <path d="M-10 38 C75 44 150 64 238 118 C275 142 308 156 342 164" stroke="#6f464e" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M112 62 C136 42 166 28 202 22" stroke="#6f464e" stroke-width="2" stroke-linecap="round"/>
+        <path d="M188 92 C214 78 242 72 276 74" stroke="#6f464e" stroke-width="1.6" stroke-linecap="round"/>
+        <g transform="translate(88,52)"><circle r="11" fill="#fad0da"/><circle cx="10" cy="4" r="9.5" fill="#f6b4c4"/><circle cx="-10" cy="6" r="9" fill="#fde0e7"/><circle cy="12" r="9" fill="#f8c2cf"/><circle r="3.4" fill="#d97b6c"/></g>
+        <g transform="translate(178,30)"><circle r="9.5" fill="#f6b4c4"/><circle cx="9" cy="3" r="8" fill="#fde0e7"/><circle cx="-8" cy="5" r="8" fill="#fad0da"/><circle cy="10" r="8" fill="#f8c2cf"/><circle r="3" fill="#e6a65a"/></g>
+        <g transform="translate(242,84)"><circle r="9" fill="#fde0e7"/><circle cx="8" cy="3" r="8" fill="#f6b4c4"/><circle cx="-7" cy="4" r="7.5" fill="#fad0da"/><circle cy="9" r="7.5" fill="#f8c2cf"/><circle r="2.8" fill="#d97b6c"/></g>
+        <g transform="translate(306,152)"><circle r="7.5" fill="#f6b4c4"/><circle cx="6.5" cy="2" r="6.5" fill="#fde0e7"/><circle cx="-6" cy="3" r="6.5" fill="#fad0da"/><circle r="2.3" fill="#e6a65a"/></g>
+      </svg>
+
+      <div class="wrap">
+        <div class="hero-bento">
+          <!-- Main Statement Card -->
+          <div class="hero-main reveal">
+            <!-- Delicate corner blossom sprig SVG -->
+            <svg class="hero-sprig" viewBox="0 0 180 140" fill="none" aria-hidden="true">
+              <path d="M175 10 C130 22 86 58 28 118" stroke="#9e6d78" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M118 42 C106 30 98 20 96 10" stroke="#9e6d78" stroke-width="1.1" stroke-linecap="round"/>
+              <g transform="translate(96,18)"><circle r="6" fill="#f8c2ce"/><circle cx="7" cy="2" r="5" fill="#fbd2dc"/><circle cx="-6" cy="4" r="5" fill="#f9c8d3"/><circle cy="7" r="4.8" fill="#fde2e8"/><circle r="2.2" fill="#f3be6b"/></g>
+              <g transform="translate(132,30)"><circle r="5" fill="#f8c2ce"/><circle cx="6" cy="2" r="4.5" fill="#fbd2dc"/><circle cx="-5" cy="4" r="4.5" fill="#f9c8d3"/><circle r="2" fill="#f3be6b"/></g>
+              <g transform="translate(64,82)"><circle r="6.5" fill="#fbd2dc"/><circle cx="7" cy="-2" r="5" fill="#f8c2ce"/><circle cx="-6" cy="4" r="5" fill="#fde2e8"/><circle cy="7" r="5" fill="#f9c8d3"/><circle r="2.4" fill="#f3be6b"/></g>
+              <ellipse cx="78" cy="60" rx="9" ry="4" fill="#a8cfa0" transform="rotate(-38 78 60)"/>
+              <ellipse cx="144" cy="44" rx="10" ry="4" fill="#b7d8ae" transform="rotate(-22 144 44)"/>
+            </svg>
+
+            <div>
+              <div class="hero-pill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+                Hồ sơ học tập điện tử · 2026 – 2027
+              </div>
+              <h1 class="hero-name" id="hero-title">Nguyễn Thị Linh</h1>
+              <p class="hero-role">
+                Sinh viên lớp <strong>K70B</strong>, ngành <strong>Nhật Bản học</strong> — Trường Đại học Khoa học Xã hội và Nhân văn - ĐHQGHN. Lưu giữ dịu dàng trọn vẹn hành trình 6 tuần thực hành môn Nhập môn Công nghệ số và Trí tuệ Nhân tạo.
+              </p>
+            </div>
+
+            <div class="hero-actions">
+              <a class="btn-sunset" href="#showcase">
+                Khám phá 6 bài tập
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a class="btn-meadow" href="#reflection">Đọc phần tổng kết</a>
+            </div>
+
+            <div class="hero-metrics">
+              <div>
+                <div class="metric-val">06</div>
+                <div class="metric-lbl">Tuần thực hành</div>
+              </div>
+              <div>
+                <div class="metric-val">08</div>
+                <div class="metric-lbl">Tiêu chí rubric</div>
+              </div>
+              <div>
+                <div class="metric-val">10.0</div>
+                <div class="metric-lbl">Điểm tối đa</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right column: Soft Arched Portrait + Dusk ID Card -->
+          <div class="hero-side">
+            <div class="portrait-card reveal d1">
+              <div class="portrait-inner">
+                <img src="avatar.jpg" alt="Ảnh đại diện Nguyễn Thị Linh" />
+                <span class="portrait-badge">Nhật Bản học · K70B</span>
+              </div>
+            </div>
+
+            <div class="id-card reveal d2">
+              <div class="id-top">
+                <span class="id-chip">Thông tin sinh viên</span>
+                <span class="id-term">HK I · 2026–2027</span>
+              </div>
+              <div class="id-grid">
+                <div class="id-item"><small>MSV</small><span>25031187</span></div>
+                <div class="id-item"><small>Lớp</small><span>K70B</span></div>
+                <div class="id-item full"><small>Trường</small><span>Trường Đại học Khoa học Xã hội và Nhân văn - ĐHQGHN</span></div>
+                <div class="id-item full"><small>Học phần</small><span>Nhập môn Công nghệ số và Trí tuệ Nhân tạo</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Japanese Golden-Hour Landscape: Hinomaru Sun, Mount Fuji, Kasumi Clouds & Torii -->
+      <svg class="meadow-backdrop" viewBox="0 0 1440 310" preserveAspectRatio="xMidYMax slice" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="fujiSunGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff4d2" stop-opacity="0.95"/>
+            <stop offset="44%" stop-color="#ffb899" stop-opacity="0.52"/>
+            <stop offset="100%" stop-color="#ffb899" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="sunDisc" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f28c6b" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#e56a6e" stop-opacity="0.48"/>
+          </linearGradient>
+          <linearGradient id="fujiBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#877394"/>
+            <stop offset="56%" stop-color="#a890ad"/>
+            <stop offset="100%" stop-color="#cbb7cb" stop-opacity="0.82"/>
+          </linearGradient>
+          <linearGradient id="fujiSnow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff9f4"/>
+            <stop offset="100%" stop-color="#fce0e6"/>
+          </linearGradient>
+          <linearGradient id="ridgeBack" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b9a9c2" stop-opacity="0.75"/>
+            <stop offset="100%" stop-color="#9e96b0" stop-opacity="0.92"/>
+          </linearGradient>
+          <linearGradient id="ridgeMid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8ea99a" stop-opacity="0.88"/>
+            <stop offset="100%" stop-color="#6b8f82"/>
+          </linearGradient>
+          <linearGradient id="ridgeFront" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#6d8f7e"/>
+            <stop offset="100%" stop-color="#4e7064"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Soft sunset aura & sun disc behind Fuji -->
+        <circle cx="1055" cy="112" r="145" fill="url(#fujiSunGlow)"/>
+        <circle cx="1055" cy="112" r="64" fill="url(#sunDisc)"/>
+
+        <!-- Mount Fuji graceful silhouette -->
+        <path d="M475 268 C588 228 698 148 760 66 L826 66 C888 148 998 228 1110 268 Z" fill="url(#fujiBody)"/>
+        <!-- Fuji snow cap -->
+        <path d="M760 66 L826 66 C848 95 868 118 892 136 C870 128 852 142 832 132 C814 123 799 144 786 130 C772 118 756 140 738 128 C722 119 710 132 694 136 C718 118 738 95 760 66 Z" fill="url(#fujiSnow)"/>
+
+        <!-- Stylized Japanese Kasumi clouds -->
+        <g fill="#fff8f2" opacity="0.62">
+          <rect x="80" y="96" width="210" height="16" rx="8"/>
+          <rect x="135" y="108" width="130" height="10" rx="5"/>
+          <rect x="520" y="182" width="190" height="14" rx="7"/>
+          <rect x="895" y="160" width="235" height="16" rx="8"/>
+          <rect x="945" y="172" width="150" height="10" rx="5"/>
+          <rect x="1195" y="128" width="175" height="13" rx="6.5"/>
+        </g>
+
+        <!-- Misty distant mountain ridges -->
+        <path d="M0 205 C195 162 390 218 620 185 C820 156 1080 215 1440 165 L1440 310 L0 310 Z" fill="url(#ridgeBack)"/>
+        <path d="M0 232 C260 194 520 248 820 210 C1060 180 1265 215 1440 196 L1440 310 L0 310 Z" fill="url(#ridgeMid)"/>
+
+        <!-- Graceful vermilion Torii gate silhouette on right ridge -->
+        <g transform="translate(1204, 152)" fill="#b84a52" opacity="0.88">
+          <!-- Upper curved kasagi beam -->
+          <path d="M-28 0 C-10 4 10 4 28 0 L26 6 C10 9 -10 9 -26 6 Z"/>
+          <!-- Lower nuki beam -->
+          <rect x="-22" y="14" width="44" height="4.5" rx="1"/>
+          <!-- Center tablet -->
+          <rect x="-3" y="6" width="6" height="9" rx="0.5"/>
+          <!-- Pillars -->
+          <rect x="-16" y="6" width="4.5" height="48"/>
+          <rect x="11.5" y="6" width="4.5" height="48"/>
+        </g>
+
+        <!-- Foreground soft misty ridge -->
+        <path d="M0 258 C310 226 640 278 980 240 C1200 216 1345 246 1440 236 L1440 310 L0 310 Z" fill="url(#ridgeFront)"/>
+
+        <!-- Gentle pale kasumi mist hugging horizon -->
+        <rect x="0" y="216" width="1440" height="32" fill="#f7eef4" opacity="0.18"/>
+      
+        <!-- Hoa đung đưa trước đồi -->
+        <g transform="translate(40 306)"><g class="bloom-sway" style="animation-duration:3.5s;animation-delay:-0.2s"><path d="M0 0Q-7 -28 0 -56" stroke="#2f5a40" stroke-width="2.2"/><path d="M-3 -19q-16-2-20-14q17-1 20 14ZM-3 -28q14-1 19-12q-16-2-19 12Z" fill="#9cc48a"/><g transform="translate(0 -56) scale(1.23)"><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffd3de" stroke="#f08ca5" stroke-width=".8" transform="rotate(0)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffd3de" stroke="#f08ca5" stroke-width=".8" transform="rotate(72)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffd3de" stroke="#f08ca5" stroke-width=".8" transform="rotate(144)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffd3de" stroke="#f08ca5" stroke-width=".8" transform="rotate(216)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffd3de" stroke="#f08ca5" stroke-width=".8" transform="rotate(288)"/><circle r="3.800" fill="#f6c453"/><circle r="1.600" fill="#c9712f"/></g></g></g>
+        <g transform="translate(105 306)"><g class="bloom-sway" style="animation-duration:2.9s;animation-delay:-2.0s"><path d="M0 0Q-7 -21 0 -42" stroke="#2f5a40" stroke-width="2.2"/><path d="M-3 -14q-16-2-20-14q17-1 20 14ZM-3 -21q14-1 19-12q-16-2-19 12Z" fill="#9cc48a"/><g transform="translate(0 -42) scale(1.0)"><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#fffaf2" stroke="#f3c6b4" stroke-width=".8" transform="rotate(0)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#fffaf2" stroke="#f3c6b4" stroke-width=".8" transform="rotate(72)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#fffaf2" stroke="#f3c6b4" stroke-width=".8" transform="rotate(144)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#fffaf2" stroke="#f3c6b4" stroke-width=".8" transform="rotate(216)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#fffaf2" stroke="#f3c6b4" stroke-width=".8" transform="rotate(288)"/><circle r="3.800" fill="#f6c453"/><circle r="1.600" fill="#c9712f"/></g></g></g>
+        <g transform="translate(165 306)"><g class="bloom-sway" style="animation-duration:3.6s;animation-delay:-1.0s"><path d="M0 0Q-7 -19 0 -38" stroke="#2f5a40" stroke-width="2.2"/><path d="M-3 -13q-16-2-20-14q17-1 20 14ZM-3 -19q14-1 19-12q-16-2-19 12Z" fill="#9cc48a"/><g transform="translate(0 -38) scale(0.88)"><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffb7a6" stroke="#e56a6e" stroke-width=".8" transform="rotate(0)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffb7a6" stroke="#e56a6e" stroke-width=".8" transform="rotate(72)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffb7a6" stroke="#e56a6e" stroke-width=".8" transform="rotate(144)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffb7a6" stroke="#e56a6e" stroke-width=".8" transform="rotate(216)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffb7a6" stroke="#e56a6e" stroke-width=".8" transform="rotate(288)"/><circle r="3.800" fill="#f6c453"/><circle r="1.600" fill="#c9712f"/></g></g></g>
+        <g transform="translate(255 306)"><g class="bloom-sway" style="animation-duration:3.8s;animation-delay:-3.8s"><path d="M0 0Q-7 -32 0 -63" stroke="#2f5a40" stroke-width="2.2"/><path d="M-3 -21q-16-2-20-14q17-1 20 14ZM-3 -32q14-1 19-12q-16-2-19 12Z" fill="#9cc48a"/><g transform="translate(0 -63) scale(0.87)"><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffe3ea" stroke="#f4a8b8" stroke-width=".8" transform="rotate(0)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffe3ea" stroke="#f4a8b8" stroke-width=".8" transform="rotate(72)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffe3ea" stroke="#f4a8b8" stroke-width=".8" transform="rotate(144)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffe3ea" stroke="#f4a8b8" stroke-width=".8" transform="rotate(216)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffe3ea" stroke="#f4a8b8" stroke-width=".8" transform="rotate(288)"/><circle r="3.800" fill="#f6c453"/><circle r="1.600" fill="#c9712f"/></g></g></g>
+        <g transform="translate(330 306)"><g class="bloom-sway" style="animation-duration:3.5s;animation-delay:-3.9s"><path d="M0 0Q-7 -20 0 -39" stroke="#2f5a40" stroke-width="2.2"/><path d="M-3 -13q-16-2-20-14q17-1 20 14ZM-3 -20q14-1 19-12q-16-2-19 12Z" fill="#9cc48a"/><g transform="translate(0 -39) scale(1.08)"><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffd3de" stroke="#f08ca5" stroke-width=".8" transform="rotate(0)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffd3de" stroke="#f08ca5" stroke-width=".8" transform="rotate(72)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffd3de" stroke="#f08ca5" stroke-width=".8" transform="rotate(144)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffd3de" stroke="#f08ca5" stroke-width=".8" transform="rotate(216)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffd3de" stroke="#f08ca5" stroke-width=".8" transform="rotate(288)"/><circle r="3.800" fill="#f6c453"/><circle r="1.600" fill="#c9712f"/></g></g></g>
+        <g transform="translate(425 306)"><g class="bloom-sway" style="animation-duration:3.0s;animation-delay:-1.7s"><path d="M0 0Q-7 -19 0 -38" stroke="#2f5a40" stroke-width="2.2"/><path d="M-3 -13q-16-2-20-14q17-1 20 14ZM-3 -19q14-1 19-12q-16-2-19 12Z" fill="#9cc48a"/><g transform="translate(0 -38) scale(1.07)"><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#fffaf2" stroke="#f3c6b4" stroke-width=".8" transform="rotate(0)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#fffaf2" stroke="#f3c6b4" stroke-width=".8" transform="rotate(72)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#fffaf2" stroke="#f3c6b4" stroke-width=".8" transform="rotate(144)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#fffaf2" stroke="#f3c6b4" stroke-width=".8" transform="rotate(216)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#fffaf2" stroke="#f3c6b4" stroke-width=".8" transform="rotate(288)"/><circle r="3.800" fill="#f6c453"/><circle r="1.600" fill="#c9712f"/></g></g></g>
+        <g transform="translate(500 306)"><g class="bloom-sway" style="animation-duration:3.8s;animation-delay:-2.7s"><path d="M0 0Q-7 -22 0 -43" stroke="#2f5a40" stroke-width="2.2"/><path d="M-3 -15q-16-2-20-14q17-1 20 14ZM-3 -22q14-1 19-12q-16-2-19 12Z" fill="#9cc48a"/><g transform="translate(0 -43) scale(1.08)"><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffb7a6" stroke="#e56a6e" stroke-width=".8" transform="rotate(0)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffb7a6" stroke="#e56a6e" stroke-width=".8" transform="rotate(72)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffb7a6" stroke="#e56a6e" stroke-width=".8" transform="rotate(144)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffb7a6" stroke="#e56a6e" stroke-width=".8" transform="rotate(216)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffb7a6" stroke="#e56a6e" stroke-width=".8" transform="rotate(288)"/><circle r="3.800" fill="#f6c453"/><circle r="1.600" fill="#c9712f"/></g></g></g>
+        <g transform="translate(590 306)"><g class="bloom-sway" style="animation-duration:4.0s;animation-delay:-1.5s"><path d="M0 0Q-7 -21 0 -42" stroke="#2f5a40" stroke-width="2.2"/><path d="M-3 -14q-16-2-20-14q17-1 20 14ZM-3 -21q14-1 19-12q-16-2-19 12Z" fill="#9cc48a"/><g transform="translate(0 -42) scale(1.08)"><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffe3ea" stroke="#f4a8b8" stroke-width=".8" transform="rotate(0)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffe3ea" stroke="#f4a8b8" stroke-width=".8" transform="rotate(72)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffe3ea" stroke="#f4a8b8" stroke-width=".8" transform="rotate(144)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffe3ea" stroke="#f4a8b8" stroke-width=".8" transform="rotate(216)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffe3ea" stroke="#f4a8b8" stroke-width=".8" transform="rotate(288)"/><circle r="3.800" fill="#f6c453"/><circle r="1.600" fill="#c9712f"/></g></g></g>
+        <g transform="translate(690 306)"><g class="bloom-sway" style="animation-duration:3.9s;animation-delay:-2.0s"><path d="M0 0Q-7 -20 0 -40" stroke="#2f5a40" stroke-width="2.2"/><path d="M-3 -14q-16-2-20-14q17-1 20 14ZM-3 -20q14-1 19-12q-16-2-19 12Z" fill="#9cc48a"/><g transform="translate(0 -40) scale(1.08)"><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffd3de" stroke="#f08ca5" stroke-width=".8" transform="rotate(0)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffd3de" stroke="#f08ca5" stroke-width=".8" transform="rotate(72)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffd3de" stroke="#f08ca5" stroke-width=".8" transform="rotate(144)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffd3de" stroke="#f08ca5" stroke-width=".8" transform="rotate(216)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffd3de" stroke="#f08ca5" stroke-width=".8" transform="rotate(288)"/><circle r="3.800" fill="#f6c453"/><circle r="1.600" fill="#c9712f"/></g></g></g>
+        <g transform="translate(765 306)"><g class="bloom-sway" style="animation-duration:3.6s;animation-delay:-3.7s"><path d="M0 0Q-7 -32 0 -63" stroke="#2f5a40" stroke-width="2.2"/><path d="M-3 -21q-16-2-20-14q17-1 20 14ZM-3 -32q14-1 19-12q-16-2-19 12Z" fill="#9cc48a"/><g transform="translate(0 -63) scale(1.16)"><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#fffaf2" stroke="#f3c6b4" stroke-width=".8" transform="rotate(0)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#fffaf2" stroke="#f3c6b4" stroke-width=".8" transform="rotate(72)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#fffaf2" stroke="#f3c6b4" stroke-width=".8" transform="rotate(144)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#fffaf2" stroke="#f3c6b4" stroke-width=".8" transform="rotate(216)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#fffaf2" stroke="#f3c6b4" stroke-width=".8" transform="rotate(288)"/><circle r="3.800" fill="#f6c453"/><circle r="1.600" fill="#c9712f"/></g></g></g>
+        <g transform="translate(860 306)"><g class="bloom-sway" style="animation-duration:4.2s;animation-delay:-2.8s"><path d="M0 0Q-7 -30 0 -59" stroke="#2f5a40" stroke-width="2.2"/><path d="M-3 -20q-16-2-20-14q17-1 20 14ZM-3 -30q14-1 19-12q-16-2-19 12Z" fill="#9cc48a"/><g transform="translate(0 -59) scale(0.97)"><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffb7a6" stroke="#e56a6e" stroke-width=".8" transform="rotate(0)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffb7a6" stroke="#e56a6e" stroke-width=".8" transform="rotate(72)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffb7a6" stroke="#e56a6e" stroke-width=".8" transform="rotate(144)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffb7a6" stroke="#e56a6e" stroke-width=".8" transform="rotate(216)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffb7a6" stroke="#e56a6e" stroke-width=".8" transform="rotate(288)"/><circle r="3.800" fill="#f6c453"/><circle r="1.600" fill="#c9712f"/></g></g></g>
+        <g transform="translate(930 306)"><g class="bloom-sway" style="animation-duration:3.3s;animation-delay:-2.0s"><path d="M0 0Q-7 -26 0 -51" stroke="#2f5a40" stroke-width="2.2"/><path d="M-3 -17q-16-2-20-14q17-1 20 14ZM-3 -26q14-1 19-12q-16-2-19 12Z" fill="#9cc48a"/><g transform="translate(0 -51) scale(0.88)"><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffe3ea" stroke="#f4a8b8" stroke-width=".8" transform="rotate(0)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffe3ea" stroke="#f4a8b8" stroke-width=".8" transform="rotate(72)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffe3ea" stroke="#f4a8b8" stroke-width=".8" transform="rotate(144)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffe3ea" stroke="#f4a8b8" stroke-width=".8" transform="rotate(216)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffe3ea" stroke="#f4a8b8" stroke-width=".8" transform="rotate(288)"/><circle r="3.800" fill="#f6c453"/><circle r="1.600" fill="#c9712f"/></g></g></g>
+        <g transform="translate(1030 306)"><g class="bloom-sway" style="animation-duration:3.3s;animation-delay:-3.9s"><path d="M0 0Q-7 -29 0 -57" stroke="#2f5a40" stroke-width="2.2"/><path d="M-3 -19q-16-2-20-14q17-1 20 14ZM-3 -29q14-1 19-12q-16-2-19 12Z" fill="#9cc48a"/><g transform="translate(0 -57) scale(1.14)"><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffd3de" stroke="#f08ca5" stroke-width=".8" transform="rotate(0)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffd3de" stroke="#f08ca5" stroke-width=".8" transform="rotate(72)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffd3de" stroke="#f08ca5" stroke-width=".8" transform="rotate(144)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffd3de" stroke="#f08ca5" stroke-width=".8" transform="rotate(216)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffd3de" stroke="#f08ca5" stroke-width=".8" transform="rotate(288)"/><circle r="3.800" fill="#f6c453"/><circle r="1.600" fill="#c9712f"/></g></g></g>
+        <g transform="translate(1105 306)"><g class="bloom-sway" style="animation-duration:3.1s;animation-delay:-1.4s"><path d="M0 0Q-7 -22 0 -43" stroke="#2f5a40" stroke-width="2.2"/><path d="M-3 -15q-16-2-20-14q17-1 20 14ZM-3 -22q14-1 19-12q-16-2-19 12Z" fill="#9cc48a"/><g transform="translate(0 -43) scale(1.05)"><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#fffaf2" stroke="#f3c6b4" stroke-width=".8" transform="rotate(0)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#fffaf2" stroke="#f3c6b4" stroke-width=".8" transform="rotate(72)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#fffaf2" stroke="#f3c6b4" stroke-width=".8" transform="rotate(144)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#fffaf2" stroke="#f3c6b4" stroke-width=".8" transform="rotate(216)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#fffaf2" stroke="#f3c6b4" stroke-width=".8" transform="rotate(288)"/><circle r="3.800" fill="#f6c453"/><circle r="1.600" fill="#c9712f"/></g></g></g>
+        <g transform="translate(1180 306)"><g class="bloom-sway" style="animation-duration:4.5s;animation-delay:-0.3s"><path d="M0 0Q-7 -34 0 -67" stroke="#2f5a40" stroke-width="2.2"/><path d="M-3 -23q-16-2-20-14q17-1 20 14ZM-3 -34q14-1 19-12q-16-2-19 12Z" fill="#9cc48a"/><g transform="translate(0 -67) scale(1.02)"><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffb7a6" stroke="#e56a6e" stroke-width=".8" transform="rotate(0)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffb7a6" stroke="#e56a6e" stroke-width=".8" transform="rotate(72)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffb7a6" stroke="#e56a6e" stroke-width=".8" transform="rotate(144)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffb7a6" stroke="#e56a6e" stroke-width=".8" transform="rotate(216)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffb7a6" stroke="#e56a6e" stroke-width=".8" transform="rotate(288)"/><circle r="3.800" fill="#f6c453"/><circle r="1.600" fill="#c9712f"/></g></g></g>
+        <g transform="translate(1270 306)"><g class="bloom-sway" style="animation-duration:3.4s;animation-delay:-2.0s"><path d="M0 0Q-7 -28 0 -56" stroke="#2f5a40" stroke-width="2.2"/><path d="M-3 -19q-16-2-20-14q17-1 20 14ZM-3 -28q14-1 19-12q-16-2-19 12Z" fill="#9cc48a"/><g transform="translate(0 -56) scale(0.99)"><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffe3ea" stroke="#f4a8b8" stroke-width=".8" transform="rotate(0)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffe3ea" stroke="#f4a8b8" stroke-width=".8" transform="rotate(72)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffe3ea" stroke="#f4a8b8" stroke-width=".8" transform="rotate(144)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffe3ea" stroke="#f4a8b8" stroke-width=".8" transform="rotate(216)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffe3ea" stroke="#f4a8b8" stroke-width=".8" transform="rotate(288)"/><circle r="3.800" fill="#f6c453"/><circle r="1.600" fill="#c9712f"/></g></g></g>
+        <g transform="translate(1345 306)"><g class="bloom-sway" style="animation-duration:3.0s;animation-delay:-1.1s"><path d="M0 0Q-7 -33 0 -65" stroke="#2f5a40" stroke-width="2.2"/><path d="M-3 -22q-16-2-20-14q17-1 20 14ZM-3 -33q14-1 19-12q-16-2-19 12Z" fill="#9cc48a"/><g transform="translate(0 -65) scale(0.88)"><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffd3de" stroke="#f08ca5" stroke-width=".8" transform="rotate(0)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffd3de" stroke="#f08ca5" stroke-width=".8" transform="rotate(72)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffd3de" stroke="#f08ca5" stroke-width=".8" transform="rotate(144)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffd3de" stroke="#f08ca5" stroke-width=".8" transform="rotate(216)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#ffd3de" stroke="#f08ca5" stroke-width=".8" transform="rotate(288)"/><circle r="3.800" fill="#f6c453"/><circle r="1.600" fill="#c9712f"/></g></g></g>
+        <g transform="translate(1405 306)"><g class="bloom-sway" style="animation-duration:4.1s;animation-delay:-2.6s"><path d="M0 0Q-7 -20 0 -40" stroke="#2f5a40" stroke-width="2.2"/><path d="M-3 -14q-16-2-20-14q17-1 20 14ZM-3 -20q14-1 19-12q-16-2-19 12Z" fill="#9cc48a"/><g transform="translate(0 -40) scale(0.87)"><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#fffaf2" stroke="#f3c6b4" stroke-width=".8" transform="rotate(0)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#fffaf2" stroke="#f3c6b4" stroke-width=".8" transform="rotate(72)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#fffaf2" stroke="#f3c6b4" stroke-width=".8" transform="rotate(144)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#fffaf2" stroke="#f3c6b4" stroke-width=".8" transform="rotate(216)"/><path d="M0 0C-8-5-8-15-2.500-15L0-12L2.500-15C8-15 8-5 0 0Z" fill="#fffaf2" stroke="#f3c6b4" stroke-width=".8" transform="rotate(288)"/><circle r="3.800" fill="#f6c453"/><circle r="1.600" fill="#c9712f"/></g></g></g>
+        <g transform="translate(285 235)"><g class="butterfly"  style="animation-delay:-0s"><g class="wings" fill="#ffd27a"><path d="M0 0C-6-14-18-10-12-1C-17 6-6 11 0 0C6-14 18-10 12-1C17 6 6 11 0 0Z"/></g><path d="M0-5V6" stroke="#5a3b35" stroke-width="1.6" stroke-linecap="round"/></g></g>
+        <g transform="translate(1000 222)"><g class="butterfly"  style="animation-delay:-5s"><g class="wings" fill="#ffc1d0"><path d="M0 0C-6-14-18-10-12-1C-17 6-6 11 0 0C6-14 18-10 12-1C17 6 6 11 0 0Z"/></g><path d="M0-5V6" stroke="#5a3b35" stroke-width="1.6" stroke-linecap="round"/></g></g>
+      </svg>
+
+      <!-- Gentle wave seamlessly blending into Seigaiha Overview -->
+      <svg class="hero-wave" viewBox="0 0 1440 64" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path d="M0 34 C280 68 560 0 880 34 C1140 60 1320 20 1440 30 L1440 64 L0 64 Z" fill="#f3eef3"/>
+      </svg>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════
+         OVERVIEW BENTO (About + Skills + Horizontal 6-Step Journey)
+    ════════════════════════════════════════════════════════════ -->
+    <section class="band" id="overview" aria-labelledby="overview-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <div class="sec-tag">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22c4-4 8-7.5 8-12a8 8 0 0 0-16 0c0 4.5 4 8 8 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              Tổng quan học phần
+            </div>
+            <h2 class="sec-title" id="overview-title">Hành trình &amp; Năng lực số</h2>
+          </div>
+          <p class="sec-sub">Từ quản lý dữ liệu khoa học đến ứng dụng AI sáng tạo, tỉnh táo và có trách nhiệm trong học tập đại học.</p>
+        </div>
+
+        <div class="bento-grid">
+          <div class="bento-card bento-about reveal">
+            <div>
+              <h3>Mục tiêu &amp; ý nghĩa của e-Portfolio</h3>
+              <p>
+                Portfolio này lưu giữ trọn vẹn 6 nhiệm vụ thực hành của học phần <strong>Nhập môn Công nghệ số và Trí tuệ Nhân tạo</strong> tại Trường Đại học Khoa học Xã hội và Nhân văn - ĐHQGHN. Mỗi phần đều được trình bày dịu mắt, rõ ràng và thuận tiện theo dõi.
+              </p>
+              <p>
+                Từng tuần trôi qua như một nấc thang trưởng thành — từ sắp xếp tệp tin ngăn nắp, tìm kiếm và kiểm chứng nguồn học thuật, tối ưu câu lệnh Prompt, hợp tác trực tuyến đến sáng tạo nội dung số và thực hành đạo đức AI.
+              </p>
+            </div>
+            <div class="goal-chips">
+              <span class="goal-chip"><i></i>Quản lý dữ liệu khoa học</span>
+              <span class="goal-chip"><i></i>Tìm kiếm học thuật nâng cao</span>
+              <span class="goal-chip"><i></i>Prompt Engineering</span>
+              <span class="goal-chip"><i></i>Hợp tác trực tuyến</span>
+              <span class="goal-chip"><i></i>Sáng tạo với AI</span>
+              <span class="goal-chip"><i></i>Đạo đức AI</span>
+            </div>
+          </div>
+
+          <div class="bento-card bento-skills reveal d1">
+            <h3>Năng lực tích lũy sau 6 tuần</h3>
+            <p class="sub">Mức độ tự tin khi áp dụng vào học tập &amp; nghiên cứu</p>
+            <div class="meter-list">
+              <div><div class="meter-top"><span>Google Workspace</span><b>92%</b></div><div class="meter-track"><div class="meter-fill" data-width="92"></div></div></div>
+              <div><div class="meter-top"><span>Quản lý tệp &amp; dữ liệu</span><b>90%</b></div><div class="meter-track"><div class="meter-fill" data-width="90"></div></div></div>
+              <div><div class="meter-top"><span>Prompt Engineering</span><b>88%</b></div><div class="meter-track"><div class="meter-fill" data-width="88"></div></div></div>
+              <div><div class="meter-top"><span>Đạo đức &amp; AI có trách nhiệm</span><b>87%</b></div><div class="meter-track"><div class="meter-fill" data-width="87"></div></div></div>
+              <div><div class="meter-top"><span>Tìm kiếm học thuật</span><b>85%</b></div><div class="meter-track"><div class="meter-fill" data-width="85"></div></div></div>
+              <div><div class="meter-top"><span>Đánh giá thông tin</span><b>84%</b></div><div class="meter-track"><div class="meter-fill" data-width="84"></div></div></div>
+              <div><div class="meter-top"><span>Thiết kế nội dung số</span><b>82%</b></div><div class="meter-track"><div class="meter-fill" data-width="82"></div></div></div>
+              <div><div class="meter-top"><span>Tư duy phản biện số</span><b>80%</b></div><div class="meter-track"><div class="meter-fill" data-width="80"></div></div></div>
+            </div>
+          </div>
+
+          <div class="journey-ribbon reveal d2" aria-label="Lộ trình 6 tuần">
+            <a class="journey-step w1" href="#week-1"><span class="step-code">Tuần 01</span><span class="step-title">Quản lý Tệp &amp; Thư mục</span><span class="step-hint">Xem báo cáo →</span></a>
+            <a class="journey-step w2" href="#week-2"><span class="step-code">Tuần 02</span><span class="step-title">Tìm kiếm &amp; Đánh giá</span><span class="step-hint">Xem báo cáo →</span></a>
+            <a class="journey-step w3" href="#week-3"><span class="step-code">Tuần 03</span><span class="step-title">Viết Prompt Hiệu quả</span><span class="step-hint">Xem báo cáo →</span></a>
+            <a class="journey-step w4" href="#week-4"><span class="step-code">Tuần 04</span><span class="step-title">Hợp tác Trực tuyến</span><span class="step-hint">Xem báo cáo →</span></a>
+            <a class="journey-step w5" href="#week-5"><span class="step-code">Tuần 05</span><span class="step-title">Sáng tạo Nội dung AI</span><span class="step-hint">Xem 2 phần →</span></a>
+            <a class="journey-step w6" href="#week-6"><span class="step-code">Tuần 06</span><span class="step-title">AI có Trách nhiệm</span><span class="step-hint">Xem báo cáo →</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════
+         6-WEEK VERTICAL PDF SHOWCASE
+    ════════════════════════════════════════════════════════════ -->
+    <section id="showcase" aria-labelledby="showcase-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <div class="sec-tag">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z"/></svg>
+              Hồ sơ thực hành
+            </div>
+            <h2 class="sec-title" id="showcase-title">6 Bài tập trải dọc</h2>
+          </div>
+          <p class="sec-sub">Toàn bộ báo cáo được trình bày rộng thoáng theo chiều dọc, êm mắt và liền mạch trên từng trang giấy.</p>
+        </div>
+
+        <div class="showcase-layout">
+          <aside class="side-rail" aria-label="Điều hướng nhanh 6 tuần">
+            <div class="rail-head">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.9 4.9l2.8 2.8m8.6 8.6l2.8 2.8M2 12h4m12 0h4"/></svg>
+              6 Tuần học
+            </div>
+            <a class="rail-link w1 active" href="#week-1"><span class="rail-num">01</span>Quản lý tệp</a>
+            <a class="rail-link w2" href="#week-2"><span class="rail-num">02</span>Tìm kiếm</a>
+            <a class="rail-link w3" href="#week-3"><span class="rail-num">03</span>Prompt AI</a>
+            <a class="rail-link w4" href="#week-4"><span class="rail-num">04</span>Hợp tác nhóm</a>
+            <a class="rail-link w5" href="#week-5"><span class="rail-num">05</span>Sáng tạo AI</a>
+            <a class="rail-link w6" href="#week-6"><span class="rail-num">06</span>Đạo đức AI</a>
+          </aside>
+
+          <div class="docs-stack">
+            <!-- TUẦN 1 -->
+            <article class="doc-card w1 reveal" id="week-1" aria-labelledby="wk1-title">
+              <div class="doc-banner">
+                <svg class="banner-bloom" viewBox="0 0 100 100" fill="#fff" aria-hidden="true"><g transform="translate(50,50)"><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(0)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(72)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(144)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(216)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(288)"/><circle r="7" opacity="0.65"/></g></svg>
+                <div class="doc-banner-left">
+                  <span class="doc-kicker">Tuần 01 · Nền tảng dữ liệu</span>
+                  <h3 class="doc-title" id="wk1-title">Quản lý Tệp &amp; Thư mục</h3>
+                </div>
+                <a class="doc-open-btn" href="b1.pdf" target="_blank" rel="noopener">Mở toàn trang ↗</a>
+              </div>
+              <div class="doc-body">
+                <p class="doc-desc">Thực hành xây dựng cấu trúc thư mục khoa học: tổ chức, đặt tên, sao chép, di chuyển và phân loại tệp theo quy tắc nhất quán. Báo cáo kèm ảnh minh họa và giải thích tư duy thiết kế không gian dữ liệu cá nhân.</p>
+                <div class="doc-row">
+                  <div class="doc-tags">
+                    <span class="doc-tag">File Explorer</span><span class="doc-tag">Quy tắc đặt tên</span><span class="doc-tag">Cấu trúc thư mục</span><span class="doc-tag">Tổ chức dữ liệu</span>
+                  </div>
+                </div>
+                <div class="pdf-stage">
+                  <iframe src="b1.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH" loading="lazy" title="Tuần 1"></iframe>
+                </div>
+              </div>
+            </article>
+
+            <!-- TUẦN 2 -->
+            <article class="doc-card w2 reveal" id="week-2" aria-labelledby="wk2-title">
+              <div class="doc-banner">
+                <svg class="banner-bloom" viewBox="0 0 100 100" fill="#fff" aria-hidden="true"><g transform="translate(50,50)"><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(0)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(72)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(144)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(216)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(288)"/><circle r="7" opacity="0.65"/></g></svg>
+                <div class="doc-banner-left">
+                  <span class="doc-kicker">Tuần 02 · Khai thác học thuật</span>
+                  <h3 class="doc-title" id="wk2-title">Tìm kiếm &amp; Đánh giá Thông tin</h3>
+                </div>
+                <a class="doc-open-btn" href="b2.pdf" target="_blank" rel="noopener">Mở toàn trang ↗</a>
+              </div>
+              <div class="doc-body">
+                <p class="doc-desc">Sử dụng các toán tử tìm kiếm nâng cao như <em>site:</em>, <em>filetype:</em> và dấu ngoặc kép để tìm kiếm chính xác. Ghi lại, chụp màn hình và phân tích chất lượng, độ tin cậy của nguồn thông tin học thuật.</p>
+                <div class="doc-row">
+                  <div class="doc-tags">
+                    <span class="doc-tag">Google Scholar</span><span class="doc-tag">Toán tử nâng cao</span><span class="doc-tag">Đánh giá nguồn</span><span class="doc-tag">Thông tin học thuật</span>
+                  </div>
+                </div>
+                <div class="pdf-stage">
+                  <iframe src="b2.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH" loading="lazy" title="Tuần 2"></iframe>
+                </div>
+              </div>
+            </article>
+
+            <!-- TUẦN 3 -->
+            <article class="doc-card w3 reveal" id="week-3" aria-labelledby="wk3-title">
+              <div class="doc-banner">
+                <svg class="banner-bloom" viewBox="0 0 100 100" fill="#fff" aria-hidden="true"><g transform="translate(50,50)"><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(0)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(72)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(144)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(216)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(288)"/><circle r="7" opacity="0.65"/></g></svg>
+                <div class="doc-banner-left">
+                  <span class="doc-kicker">Tuần 03 · Tương tác cùng AI</span>
+                  <h3 class="doc-title" id="wk3-title">Viết Prompt Hiệu quả</h3>
+                </div>
+                <a class="doc-open-btn" href="b3.pdf" target="_blank" rel="noopener">Mở toàn trang ↗</a>
+              </div>
+              <div class="doc-body">
+                <p class="doc-desc">Thử nghiệm 3 tác vụ học ngoại ngữ với ChatGPT ở nhiều cấp độ câu lệnh: từ đơn giản đến Prompt Engineering chuyên sâu (vai trò, bối cảnh, Bloom's Taxonomy). So sánh chất lượng phản hồi và phân tích cơ chế AI.</p>
+                <div class="doc-row">
+                  <div class="doc-tags">
+                    <span class="doc-tag">ChatGPT</span><span class="doc-tag">Prompt Engineering</span><span class="doc-tag">Role Prompting</span><span class="doc-tag">Bloom's Taxonomy</span>
+                  </div>
+                </div>
+                <div class="pdf-stage">
+                  <iframe src="b3.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH" loading="lazy" title="Tuần 3"></iframe>
+                </div>
+              </div>
+            </article>
+
+            <!-- TUẦN 4 -->
+            <article class="doc-card w4 reveal" id="week-4" aria-labelledby="wk4-title">
+              <div class="doc-banner">
+                <svg class="banner-bloom" viewBox="0 0 100 100" fill="#fff" aria-hidden="true"><g transform="translate(50,50)"><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(0)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(72)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(144)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(216)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(288)"/><circle r="7" opacity="0.65"/></g></svg>
+                <div class="doc-banner-left">
+                  <span class="doc-kicker">Tuần 04 · Làm việc nhóm số</span>
+                  <h3 class="doc-title" id="wk4-title">Hợp tác Trực tuyến</h3>
+                </div>
+                <a class="doc-open-btn" href="b4.pdf" target="_blank" rel="noopener">Mở toàn trang ↗</a>
+              </div>
+              <div class="doc-body">
+                <p class="doc-desc">Thực hiện dự án nhóm về ảnh hưởng của mạng xã hội đến năng suất học tập với Google Docs (gợi ý chỉnh sửa, bình luận, lịch sử phiên bản), Google Drive, Zalo nhóm và Google Forms thu thập khảo sát.</p>
+                <div class="doc-row">
+                  <div class="doc-tags">
+                    <span class="doc-tag">Google Docs</span><span class="doc-tag">Google Drive</span><span class="doc-tag">Zalo nhóm</span><span class="doc-tag">Google Forms</span>
+                  </div>
+                </div>
+                <div class="pdf-stage">
+                  <iframe src="b4.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH" loading="lazy" title="Tuần 4"></iframe>
+                </div>
+              </div>
+            </article>
+
+            <!-- TUẦN 5 (1 khung xem duy nhất, chuyển mượt b5 & b5(a)) -->
+            <article class="doc-card w5 reveal" id="week-5" aria-labelledby="wk5-title">
+              <div class="doc-banner">
+                <svg class="banner-bloom" viewBox="0 0 100 100" fill="#fff" aria-hidden="true"><g transform="translate(50,50)"><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(0)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(72)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(144)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(216)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(288)"/><circle r="7" opacity="0.65"/></g></svg>
+                <div class="doc-banner-left">
+                  <span class="doc-kicker">Tuần 05 · Thiết kế &amp; AI tạo sinh</span>
+                  <h3 class="doc-title" id="wk5-title">Sáng tạo Nội dung với AI</h3>
+                </div>
+                <a class="doc-open-btn" id="wk5-open" href="b5.pdf" target="_blank" rel="noopener">Mở toàn trang ↗</a>
+              </div>
+              <div class="doc-body">
+                <p class="doc-desc">Thiết kế Infographic A4 chủ đề <em>“Responsible Use of AI in Academic Learning”</em>, kết hợp ChatGPT để xây dựng nội dung và Canva AI để hoàn thiện bố cục trực quan, phù hợp với sinh viên Việt Nam.</p>
+                <div class="doc-row">
+                  <div class="doc-tags">
+                    <span class="doc-tag">ChatGPT</span><span class="doc-tag">Canva AI</span><span class="doc-tag">Infographic A4</span><span class="doc-tag">Nội dung số</span>
+                  </div>
+                  <div class="doc-switch" role="tablist" aria-label="Chuyển đổi nội dung Tuần 5">
+                    <button class="doc-tab active" type="button" role="tab" aria-selected="true" data-src="b5.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH" data-href="b5.pdf">Báo cáo</button>
+                    <button class="doc-tab" type="button" role="tab" aria-selected="false" data-src="b5(a).pdf#toolbar=0&amp;navpanes=0&amp;view=FitH" data-href="b5(a).pdf">Sản phẩm minh họa</button>
+                  </div>
+                </div>
+                <div class="pdf-stage">
+                  <iframe id="wk5-iframe" src="b5.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH" loading="lazy" title="Tuần 5"></iframe>
+                </div>
+              </div>
+            </article>
+
+            <!-- TUẦN 6 -->
+            <article class="doc-card w6 reveal" id="week-6" aria-labelledby="wk6-title">
+              <div class="doc-banner">
+                <svg class="banner-bloom" viewBox="0 0 100 100" fill="#fff" aria-hidden="true"><g transform="translate(50,50)"><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(0)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(72)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(144)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(216)"/><path d="M0 -8 C-9 -18 -13 -32 -6 -40 C-2 -44 0 -38 0 -36 C0 -38 2 -44 6 -40 C13 -32 9 -18 0 -8Z" transform="rotate(288)"/><circle r="7" opacity="0.65"/></g></svg>
+                <div class="doc-banner-left">
+                  <span class="doc-kicker">Tuần 06 · Liêm chính học thuật</span>
+                  <h3 class="doc-title" id="wk6-title">AI có Trách nhiệm &amp; Đạo đức</h3>
+                </div>
+                <a class="doc-open-btn" href="b6.pdf" target="_blank" rel="noopener">Mở toàn trang ↗</a>
+              </div>
+              <div class="doc-body">
+                <p class="doc-desc">Nghiên cứu chính sách sử dụng AI của ĐHQGHN và Trường Đại học Khoa học Xã hội và Nhân văn. Chuẩn bị bài thuyết trình về ứng dụng AI trong giáo dục và xây dựng bộ nguyên tắc đạo đức AI cá nhân.</p>
+                <div class="doc-row">
+                  <div class="doc-tags">
+                    <span class="doc-tag">Đạo đức AI</span><span class="doc-tag">Chính sách học thuật</span><span class="doc-tag">Nguyên tắc cá nhân</span><span class="doc-tag">Tư duy phản biện</span>
+                  </div>
+                </div>
+                <div class="pdf-stage">
+                  <iframe src="b6.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH" loading="lazy" title="Tuần 6"></iframe>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════
+         RUBRIC SCORECARD
+    ════════════════════════════════════════════════════════════ -->
+    <section class="band" id="rubric" aria-labelledby="rubric-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <div class="sec-tag">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              Khung đánh giá
+            </div>
+            <h2 class="sec-title" id="rubric-title">Tiêu chí Rubric</h2>
+          </div>
+          <p class="sec-sub">Tổng hợp 8 tiêu chí cấu thành điểm số toàn diện của học phần.</p>
+        </div>
+
+        <div class="rubric-layout">
+          <div class="rubric-summary reveal">
+            <span class="id-chip">Thang điểm học phần</span>
+            <div class="rubric-big">10.0</div>
+            <p class="rubric-big-sub">Tổng cộng 8 tiêu chí đánh giá</p>
+            <div class="rubric-break">
+              <div><span>Thiết kế &amp; cấu trúc</span><strong>3.0 điểm</strong></div>
+              <div><span>6 nhiệm vụ hàng tuần</span><strong>6.0 điểm</strong></div>
+              <div><span>Tổng kết &amp; tự đánh giá</span><strong>1.0 điểm</strong></div>
+            </div>
+          </div>
+
+          <div class="rubric-list reveal d1">
+            <div class="r-row top"><span class="r-idx">01</span><div><div class="r-title">Thiết kế &amp; Cấu trúc Portfolio</div><div class="r-desc">Bố cục sáng tạo, mềm mại; tích hợp đa phương tiện mượt mà và tối ưu trải nghiệm đọc.</div></div><span class="r-pts">3 điểm</span></div>
+            <div class="r-row"><span class="r-idx">02</span><div><div class="r-title">Nhiệm vụ 1: Quản lý tệp &amp; thư mục</div><div class="r-desc">Cấu trúc khoa học, quy tắc đặt tên sáng tạo và giải thích rõ cách tổ chức dữ liệu.</div></div><span class="r-pts">1 điểm</span></div>
+            <div class="r-row"><span class="r-idx">03</span><div><div class="r-title">Nhiệm vụ 2: Tìm kiếm &amp; đánh giá thông tin</div><div class="r-desc">Sử dụng linh hoạt 4+ toán tử; phân tích sâu chiến lược tìm kiếm và kiểm chứng nguồn tin.</div></div><span class="r-pts">1 điểm</span></div>
+            <div class="r-row"><span class="r-idx">04</span><div><div class="r-title">Nhiệm vụ 3: Viết Prompt hiệu quả</div><div class="r-desc">Thành thạo Prompt Engineering; so sánh sâu sắc cơ chế phản hồi của AI giữa các cấp độ.</div></div><span class="r-pts">1 điểm</span></div>
+            <div class="r-row"><span class="r-idx">05</span><div><div class="r-title">Nhiệm vụ 4: Hợp tác trực tuyến</div><div class="r-desc">Tích hợp tính năng cộng tác nâng cao; mô tả rõ quy trình tối ưu làm việc nhóm.</div></div><span class="r-pts">1 điểm</span></div>
+            <div class="r-row"><span class="r-idx">06</span><div><div class="r-title">Nhiệm vụ 5: Sáng tạo nội dung AI</div><div class="r-desc">Sản phẩm chuyên nghiệp, sáng tạo; kết hợp khéo léo công cụ AI và biên tập cá nhân.</div></div><span class="r-pts">1 điểm</span></div>
+            <div class="r-row"><span class="r-idx">07</span><div><div class="r-title">Nhiệm vụ 6: AI có trách nhiệm</div><div class="r-desc">Bộ nguyên tắc chi tiết, tư duy phản biện cao trước các thách thức đạo đức AI.</div></div><span class="r-pts">1 điểm</span></div>
+            <div class="r-row"><span class="r-idx">08</span><div><div class="r-title">Tổng kết &amp; Tự đánh giá</div><div class="r-desc">Phân tích sâu sắc sự trưởng thành và kế hoạch áp dụng kỹ năng trong tương lai.</div></div><span class="r-pts">1 điểm</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════
+         REFLECTION — Warm Sunset Dusk
+    ════════════════════════════════════════════════════════════ -->
+    <section id="reflection" aria-labelledby="reflection-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <div class="sec-tag">Tự phản tư</div>
+            <h2 class="sec-title" id="reflection-title">Tổng kết &amp; Bài học kinh nghiệm</h2>
+          </div>
+          <p class="sec-sub">Nhìn lại 6 tuần học tập — những giá trị đọng lại và định hướng ứng dụng lâu dài.</p>
+        </div>
+
+        <div class="ref-grid">
+          <div class="ref-card reveal"><span class="ref-kicker">01 · Nhận thức</span><h4>Điều tôi đã học được</h4><p>Công nghệ số không chỉ là dùng phần mềm, mà là tư duy hệ thống. Từ sắp xếp dữ liệu đến khai thác AI, mỗi kỹ năng đều có nền tảng rõ ràng và tính ứng dụng thực tiễn cao.</p></div>
+          <div class="ref-card reveal d1"><span class="ref-kicker">02 · Thử thách</span><h4>Khó khăn lớn nhất</h4><p>Viết Prompt Engineering hiệu quả đòi hỏi hiểu đúng nhu cầu của bản thân lẫn cách AI xử lý ngữ cảnh. Quá trình so sánh nhiều phiên bản rèn luyện sự kiên nhẫn và tư duy phân tích.</p></div>
+          <div class="ref-card reveal d2"><span class="ref-kicker">03 · Ứng dụng</span><h4>Dự định tương lai</h4><p>Tiếp tục vận dụng toán tử tìm kiếm học thuật trong nghiên cứu ngành Nhật Bản học, kết hợp AI để luyện ngoại ngữ và luôn giữ vững chuẩn mực liêm chính học thuật.</p></div>
+          <div class="ref-card reveal"><span class="ref-kicker">04 · Cốt lõi</span><h4>Bài học quý giá nhất</h4><p>AI mở rộng tốc độ và ý tưởng, nhưng con người vẫn luôn là trung tâm. Biết đặt câu hỏi đúng, phản biện thông tin và chịu trách nhiệm với sản phẩm là điều máy móc không thay thế được.</p></div>
+          <div class="ref-card reveal d1"><span class="ref-kicker">05 · Dấu ấn</span><h4>Thành tựu nổi bật</h4><p>Hoàn thành trọn vẹn 6 bài tập với tinh thần chỉn chu, đặc biệt là dự án hợp tác nhóm trực tuyến và ấn phẩm Infographic kết hợp giữa ChatGPT và Canva AI ở Tuần 5.</p></div>
+          <div class="ref-card reveal d2"><span class="ref-kicker">06 · Giao thoa</span><h4>Ngôn ngữ &amp; Công nghệ</h4><p>Việc học ngoại ngữ và khoa học xã hội không tách rời công nghệ. Khi kết hợp đúng cách, công nghệ trở thành trợ lực giúp học nhanh hơn, sâu hơn và sáng tạo hơn.</p></div>
+        </div>
+
+        <div class="quote-block reveal">
+          <blockquote>“Công nghệ số không phải là đích đến, mà là hành trang cho mọi hành trình học tập và khám phá trong tương lai.”</blockquote>
+          <cite>Nguyễn Thị Linh · Nhật Bản học · K70B</cite>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ════════════════════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════════════════════ -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-top">
+        <div>
+          <div class="foot-name">Nguyễn Thị Linh</div>
+          <div class="foot-info">
+            MSV: 25031187 &nbsp;·&nbsp; Lớp: K70B &nbsp;·&nbsp; Ngành: Nhật Bản học<br />
+            Trường Đại học Khoa học Xã hội và Nhân văn - ĐHQGHN · Học kỳ I, 2026–2027
+          </div>
+        </div>
+        <ul class="foot-links">
+          <li><a href="#hero">Đầu trang</a></li>
+          <li><a href="#overview">Tổng quan</a></li>
+          <li><a href="#showcase">6 Bài tập</a></li>
+          <li><a href="#rubric">Đánh giá</a></li>
+          <li><a href="#reflection">Tổng kết</a></li>
+        </ul>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 E-Portfolio — Nguyễn Thị Linh</span>
+        <span>Nhập môn Công nghệ số &amp; Trí tuệ Nhân tạo</span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-top" type="button" aria-label="Lên đầu trang" title="Lên đầu trang">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const navbar      = document.getElementById('navbar');
+    const progressBar = document.getElementById('progress-bar');
+    const backTop     = document.getElementById('back-top');
+    const navToggle   = document.getElementById('nav-toggle');
+    const navMenu     = document.getElementById('nav-menu');
+    const navLinks    = document.querySelectorAll('.nav-menu a');
+    const sections    = document.querySelectorAll('section[id]');
+    const docCards    = document.querySelectorAll('.doc-card[id]');
+    const railLinks   = document.querySelectorAll('.rail-link');
+
+    function onScroll() {
+      const y = window.scrollY;
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (total > 0 ? (y / total) * 100 : 0) + '%';
+      navbar.classList.toggle('scrolled', y > 24);
+      backTop.classList.toggle('show', y > 520);
+
+      let currentSec = '';
+      sections.forEach(s => { if (y >= s.offsetTop - 160) currentSec = s.id; });
+      navLinks.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#' + currentSec); });
+
+      let currentDoc = '';
+      docCards.forEach(c => { if (y >= c.offsetTop - 220) currentDoc = c.id; });
+      if (currentDoc) {
+        railLinks.forEach(r => { r.classList.toggle('active', r.getAttribute('href') === '#' + currentDoc); });
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    backTop.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+    navToggle.addEventListener('click', () => {
+      const open = navMenu.classList.toggle('open');
+      navToggle.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', open);
+    });
+    navLinks.forEach(a => {
+      a.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        navToggle.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const href = link.getAttribute('href');
+        if (href.length <= 1) return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          const y = target.getBoundingClientRect().top + window.scrollY - 88;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      });
+    });
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        entry.target.querySelectorAll('.meter-fill[data-width]').forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.04, rootMargin: '0px 0px -20px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    const wk5Iframe = document.getElementById('wk5-iframe');
+    const wk5Open   = document.getElementById('wk5-open');
+    const wk5Tabs   = document.querySelectorAll('.doc-tab');
+    wk5Tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        if (tab.classList.contains('active') || !wk5Iframe) return;
+        wk5Tabs.forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        if (wk5Open && tab.dataset.href) wk5Open.href = tab.dataset.href;
+        wk5Iframe.classList.add('switching');
+        setTimeout(() => {
+          wk5Iframe.src = tab.dataset.src;
+          wk5Iframe.title = tab.textContent.trim() + ' – Tuần 5';
+        }, 160);
+      });
+    });
+    if (wk5Iframe) {
+      wk5Iframe.addEventListener('load', () => { wk5Iframe.classList.remove('switching'); });
+    }
+
+    onScroll();
+  })();
+  </script>
+</body>
+</html>
