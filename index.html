@@ -1389,6 +1389,99 @@
     @keyframes flutter { 0% { transform: translate(-40px,8px); } 50% { transform: translate(30px,-22px); } 100% { transform: translate(95px,4px); } }
     @keyframes flap { to { transform: scaleX(.35); } }
     @media (prefers-reduced-motion: reduce) { .bloom-sway, .butterfly, .wings { animation: none !important; } }
+
+    /* ── PRINT FIX: clean A4 output, zero blank white boxes ── */
+    @media print {
+      @page { size: A4; margin: 10mm; }
+
+      html, body {
+        width: auto !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: #fff !important;
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+      }
+
+      /* Reveal all scroll-animated elements immediately */
+      .reveal, .reveal.visible, .reveal * {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        transition: none !important;
+        animation: none !important;
+      }
+
+      /* Disable backdrop-filter so Chrome never draws white rectangles */
+      *, *::before, *::after {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+
+      /* Replace gradient-clipped text so it never turns invisible in print */
+      .metric-val {
+        background: none !important;
+        -webkit-background-clip: border-box !important;
+        background-clip: border-box !important;
+        color: #8f3a52 !important;
+      }
+      .step-code {
+        background: none !important;
+        -webkit-background-clip: border-box !important;
+        background-clip: border-box !important;
+        color: #6b3d4e !important;
+      }
+      .rubric-big {
+        background: none !important;
+        -webkit-background-clip: border-box !important;
+        background-clip: border-box !important;
+        color: #ffffff !important;
+      }
+
+      /* Hide fixed headers, floating decorations & screen-only controls */
+      header, nav, .nav, .site-nav, .topbar, .scroll-progress, .progress-bar,
+      .drift-petal, .butterfly, .bloom-sway, .doc-open-btn,
+      .illustration-toggle, .back-to-top, #toast {
+        display: none !important;
+      }
+
+      body { padding-top: 0 !important; }
+      section, .sec, .hero, .showcase, .rubric-sec, .reflection-sec {
+        min-height: 0 !important;
+        height: auto !important;
+        overflow: visible !important;
+        padding: 8mm 4mm !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+      }
+
+      .doc-card, .bento-card, .ref-card, .quote-block,
+      .rubric-summary, .portrait-card, .id-card {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        box-shadow: none !important;
+      }
+
+      /* Hide embedded PDF iframes (browsers print them as blank white boxes)
+         and show a clean compact note instead */
+      .pdf-stage {
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 10px 14px !important;
+        background: #faf5f7 !important;
+        border: 1px dashed #c89aaa !important;
+        border-radius: 10px !important;
+        box-shadow: none !important;
+      }
+      .pdf-stage iframe { display: none !important; }
+      .pdf-stage::after {
+        content: "📄 Tệp báo cáo PDF đầy đủ được đính kèm riêng trong thư mục bài tập.";
+        display: block;
+        font-size: 9.5pt;
+        font-weight: 500;
+        color: #6b3d4e;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2202,6 +2295,13 @@
     }, { threshold: 0.04, rootMargin: '0px 0px -20px 0px' });
 
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    window.addEventListener('beforeprint', () => {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+      document.querySelectorAll('.meter-fill[data-width]').forEach(bar => {
+        bar.style.width = bar.dataset.width + '%';
+      });
+    });
 
     onScroll();
   })();
