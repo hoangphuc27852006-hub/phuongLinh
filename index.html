@@ -443,7 +443,8 @@
       border: 1px solid rgba(255, 255, 255, 0.96);
       box-shadow: var(--shadow-md);
       padding: 10px;
-      min-height: 335px;
+      height: 345px;
+      min-height: 345px;
     }
     .portrait-inner {
       position: relative;
@@ -465,18 +466,20 @@
       z-index: 1;
       width: 100%; height: 100%;
       object-fit: cover;
-      object-position: center 48%;
+      object-position: center 22%;
       transition: transform 0.9s var(--ease);
     }
     .portrait-card:hover .portrait-inner img,
     .portrait-card:hover .portrait-fallback { transform: scale(1.03); }
     .portrait-badge {
       position: absolute;
-      left: 50%; bottom: 18px;
-      transform: translateX(-50%);
+      left: 0; right: 0; bottom: 18px;
+      width: max-content;
+      max-width: calc(100% - 24px);
+      margin: 0 auto;
       padding: 7px 16px;
       border-radius: 99px;
-      background: rgba(46, 31, 39, 0.72);
+      background: rgba(46, 31, 39, 0.78);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       color: #fff;
@@ -1632,13 +1635,13 @@
                     <circle cx="118" cy="288" r="6"/>
                     <circle cx="288" cy="62" r="7"/>
                   </g>
-                  <g transform="translate(200 142)">
-                    <circle r="76" fill="#fffaf5" fill-opacity="0.55" stroke="#c99aa4" stroke-opacity="0.45" stroke-width="1.2"/>
-                    <circle r="64" fill="none" stroke="#c99aa4" stroke-opacity="0.26" stroke-width="1"/>
-                    <text text-anchor="middle" dy="0.34em" font-family="Lora, Georgia, serif" font-size="56" font-weight="600" fill="url(#avtInk)">PL</text>
+                  <g transform="translate(200 120)">
+                    <circle r="72" fill="#fffaf5" fill-opacity="0.65" stroke="#c99aa4" stroke-opacity="0.5" stroke-width="1.2"/>
+                    <circle r="60" fill="none" stroke="#c99aa4" stroke-opacity="0.3" stroke-width="1"/>
+                    <text text-anchor="middle" dy="0.34em" font-family="Lora, Georgia, serif" font-size="54" font-weight="600" fill="#6b3f4d">PL</text>
                   </g>
-                  <text x="200" y="232" text-anchor="middle" font-family="'Be Vietnam Pro', Georgia, sans-serif" font-size="12" font-weight="600" letter-spacing="2.1" fill="#6b4652">NGUYỄN PHƯƠNG LINH</text>
-                  <text x="200" y="254" text-anchor="middle" font-family="'Be Vietnam Pro', Georgia, sans-serif" font-size="10" font-weight="500" letter-spacing="1" fill="#8a6a74">MSV 25063179 · K70LKD-C</text>
+                  <text x="200" y="216" text-anchor="middle" font-family="'Be Vietnam Pro', Georgia, sans-serif" font-size="12" font-weight="600" letter-spacing="2.1" fill="#6b4652">NGUYỄN PHƯƠNG LINH</text>
+                  <text x="200" y="238" text-anchor="middle" font-family="'Be Vietnam Pro', Georgia, sans-serif" font-size="10" font-weight="500" letter-spacing="1" fill="#8a6a74">MSV 25063179 · K70LKD-C</text>
                 </svg>
                 <img src="avatar.jpg" alt="Ảnh đại diện Nguyễn Phương Linh" onerror="this.remove()" />
                 <span class="portrait-badge">Luật kinh doanh · ĐHQGHN</span>
